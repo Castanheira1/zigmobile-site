@@ -271,6 +271,28 @@ figure.elx{max-width:1180px;margin-left:auto;margin-right:auto}
 .cl-hand{position:absolute;left:0;top:0;width:286px;height:319px;z-index:5;pointer-events:none;opacity:0;transition:transform .9s cubic-bezier(.45,.05,.25,1),opacity .4s;filter:drop-shadow(0 6px 10px rgba(0,0,0,.16))}
 .cl-hand .p{transition:transform .15s;transform-origin:88px 20px}
 .cl-hand.tap .p{transform:scale(.95)}
+.cl-ex{margin:0 0 12px;font-size:14px;font-weight:600;color:var(--navy)}
+.cl-ai{position:absolute;inset:0;background:#f4eee7;padding:20px 16px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;font-family:system-ui,sans-serif;color:#1d2b4a}
+.cl-ai.on{opacity:1;visibility:visible}
+.cl-ah{font:800 23px/1.2 system-ui,sans-serif}
+.cl-ah small{display:block;font:500 14px system-ui,sans-serif;color:#7a7f8a;margin-top:4px}
+.cl-th{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.cl-th div{position:relative;background:#fff;border-radius:14px;overflow:hidden}
+.clx .cl-th img{display:block;width:100%;height:180px;object-fit:cover}
+.cl-th span{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.55);color:#fff;font:600 13px system-ui,sans-serif;padding:3px 8px;border-radius:8px}
+.cl-ck{list-style:none;margin:0;padding:2px 14px;background:#fff;border-radius:16px}
+.cl-ck li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #eee5dc;font:600 16px/1.3 system-ui,sans-serif;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s}
+.cl-ck li.in{opacity:1;transform:none}
+.cl-ck li:last-child{border-bottom:0}
+.cl-ck b{flex:none;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px}
+.cl-ck .ok b{background:#2e9e5e}
+.cl-ck .no b{background:#d9363e}
+.cl-ck small{display:block;font:500 13px system-ui,sans-serif;color:#8a8f99;margin-top:2px}
+.cl-res{margin-top:12px;border-radius:16px;padding:13px 16px;font:800 19px/1.25 system-ui,sans-serif;color:#fff;opacity:0;transform:scale(.96);transition:opacity .35s,transform .35s}
+.cl-res.in{opacity:1;transform:none}
+.cl-res.ok{background:#2e9e5e}
+.cl-res.no{background:#d9363e}
+.cl-res small{display:block;font:500 14px system-ui,sans-serif;margin-top:4px}
 .cl-steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .cl-steps li{position:relative;padding:16px 0 16px 20px;border-bottom:1px solid var(--line);color:var(--muted);opacity:.55;transition:opacity .3s}
 .cl-steps li.on{opacity:1;color:var(--text)}
@@ -431,13 +453,14 @@ footer a:hover{color:#fff}
     <div>
      <div class="name">Zig Clean <span class="badge op">Em operação</span></div>
      <h2>Limpeza comprovada, sala por sala</h2>
-     <p class="problem">Hoje, saber se uma sala foi limpa depende da palavra da equipe. Quando chega uma reclamação, não há como provar o que foi feito. Com o Zig Clean, cada limpeza fica registrada no próprio local, com vídeo do antes e do depois e horário.</p>
+     <p class="problem">Hoje, saber se uma sala foi limpa depende da palavra da equipe. Quando chega uma reclamação, não há como provar o que foi feito. Com o Zig Clean, cada limpeza fica registrada no próprio local, com vídeo do antes e do depois e horário, e a IA confere se a limpeza foi bem feita.</p>
      <div class="cta"><a class="btn" href="#contato" data-demo="Zig Clean">Agendar demonstração</a></div>
     </div>
     <div class="gain">
      <h3>O que a sua empresa ganha</h3>
      <ul>
       <li>Prova do serviço para o cliente e para a medição do contrato</li>
+     <li>A IA compara o antes e o depois e rejeita a limpeza mal feita</li>
       <li>Quem usa a sala pede atendimento pela etiqueta, sem cadastro, e a reclamação é resolvida na hora</li>
       <li>Fiscalização no local, com foto de cada problema e retorno para a equipe</li>
       <li>Relatórios prontos de produtividade, sem planilha</li>
@@ -449,7 +472,7 @@ footer a:hover{color:#fff}
     <h3>Como funciona</h3>
     <div class="steps">
      <div><span>1</span><p>Cada sala ganha uma etiqueta com o roteiro de limpeza.</p></div>
-     <div><span>2</span><p>Na sala, a equipe grava o antes e o depois em vídeo, e o app confere o tempo mínimo.</p></div>
+     <div><span>2</span><p>Na sala, a equipe grava o antes e o depois em vídeo. A IA aceita a limpeza ou pede para refazer.</p></div>
      <div><span>3</span><p>Gestor e fiscal veem no painel o que foi feito, quando e por quem.</p></div>
     </div>
    </div>
@@ -458,7 +481,7 @@ footer a:hover{color:#fff}
      <div class="cl-stage" role="img" aria-label="iPhone com o app da equipe: escolhe a rota, toca no local e grava o antes e o depois">
       <div class="cl-ph"><div class="cl-scr"><div class="cl-in">
        <div class="cl-bar"><span>9:41</span><i class="isl"></i><span class="ic"><i></i><i></i><i></i><i></i><b></b></span></div>
-       <div class="cl-v"><div class="cl-s on"><img src="midia/clean-passo1.jpg" alt="" width="780" height="1560"></div><div class="cl-s"><img src="midia/clean-passo2.jpg" alt="" width="780" height="1560" loading="lazy"></div><div class="cl-s"><img src="midia/clean-passo3.jpg" alt="" width="780" height="1560" loading="lazy"><div class="cl-rec" data-k="0" style="left:29px"><i></i>Gravar</div><div class="cl-rec" data-k="1" style="left:200px"><i></i>Gravar</div><div class="cl-nav"></div></div><div class="cl-cam"><img src="midia/clean-antes.jpg" alt=""><img src="midia/clean-depois.jpg" alt=""><div class="cl-ct"><span class="cl-lb">Antes · Open Space</span><span class="cl-tm"><i></i>00:00</span></div><div class="cl-cb"><b class="cl-stop"></b></div></div></div>
+       <div class="cl-v"><div class="cl-s on"><img src="midia/clean-passo1.jpg" alt="" width="780" height="1560"></div><div class="cl-s"><img src="midia/clean-passo2.jpg" alt="" width="780" height="1560" loading="lazy"></div><div class="cl-s"><img src="midia/clean-passo3.jpg" alt="" width="780" height="1560" loading="lazy"><div class="cl-rec" data-k="0" style="left:29px"><i></i>Gravar</div><div class="cl-rec" data-k="1" style="left:200px"><i></i>Gravar</div><div class="cl-nav"></div></div><div class="cl-cam"><img src="midia/clean-antes.jpg" alt=""><img src="midia/clean-depois.jpg" alt=""><img src="midia/clean-parcial.jpg" alt=""><div class="cl-ct"><span class="cl-lb">Antes · Open Space</span><span class="cl-tm"><i></i>00:00</span></div><div class="cl-cb"><b class="cl-stop"></b></div></div><div class="cl-ai"><div class="cl-ah">Validação por IA<small>Open Space · Apoio 3</small></div><div class="cl-th"><div><img src="midia/clean-antes.jpg" alt=""><span>Antes</span></div><div><img class="cl-dp" src="midia/clean-depois.jpg" alt=""><span>Depois</span></div></div><ul class="cl-ck"></ul><div class="cl-res"></div></div></div>
        <i class="cl-home"></i>
       </div></div></div>
       <i class="cl-rip"></i>
@@ -471,11 +494,15 @@ footer a:hover{color:#fff}
        <rect x="22" y="246" width="124" height="44" fill="#13243a"/>
       </g></g></svg>
      </div>
-     <ol class="cl-steps">
+     <div class="cl-side">
+      <p class="cl-ex">Exemplo 1 de 2 · limpeza aceita</p>
+      <ol class="cl-steps">
       <li class="on"><i></i><span>1</span><b>Rota do turno</b><small>A equipe vê os locais do dia, o que já foi feito e o que falta, e toca em Iniciar.</small></li>
       <li><i></i><span>2</span><b>Escolhe o local</b><small>Cada sala aparece com o seu ícone: salão, auditório, copa, vestiário.</small></li>
-      <li><i></i><span>3</span><b>Antes e depois em vídeo</b><small>O app grava o antes e o depois e avisa quando o tempo ficou abaixo do mínimo da sala.</small></li>
-     </ol>
+      <li><i></i><span>3</span><b>Antes e depois em vídeo</b><small>A equipe filma a sala antes e depois de limpar, com o tempo mínimo de cada sala.</small></li>
+      <li><i></i><span>4</span><b>A IA aceita ou rejeita</b><small>A IA compara o antes e o depois. Limpeza mal feita volta para a equipe refazer.</small></li>
+      </ol>
+     </div>
     </div>
     <figcaption>App real da equipe de limpeza, com nomes de pessoas e locais fictícios.</figcaption>
    </figure>

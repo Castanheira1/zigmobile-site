@@ -151,27 +151,38 @@ const P=(x,y)=>[O+x*K,O+(44+y)*K];
 let tm=[];const at=(ms,fn)=>tm.push(setTimeout(fn,ms));
 const mv=(x,y,vis=1)=>{const[X,Y]=P(x,y);hand.style.transform=`translate(${X-88}px,${Y-20}px)`;hand.style.opacity=vis};
 const tap=(x,y)=>{const[X,Y]=P(x,y);rip.style.left=X+'px';rip.style.top=Y+'px';rip.classList.remove('go');void rip.offsetWidth;rip.classList.add('go');hand.classList.add('tap');setTimeout(()=>hand.classList.remove('tap'),220)};
+const sOn=n=>stp.forEach((li,k)=>{li.classList.remove('on');if(k===n){void li.offsetWidth;li.classList.add('on')}});
 const go=(n,inst)=>{sc.forEach((s,k)=>{s.classList.toggle('inst',!!inst);s.classList.toggle('on',k===n);s.classList.toggle('out',k<n)});
  stp.forEach((li,k)=>{li.classList.remove('on');if(k===n){void li.offsetWidth;li.classList.add('on')}})};
 const rec=[...C.querySelectorAll('.cl-rec')],cam=C.querySelector('.cl-cam'),ci=[...cam.querySelectorAll('img')],lb=cam.querySelector('.cl-lb'),tmr=cam.querySelector('.cl-tm');
 let iv=0;const tset=n=>tmr.lastChild.textContent='00:0'+n;
-const open=k=>{ci.forEach((im,j)=>{im.classList.remove('on');if(j===k){void im.offsetWidth;im.classList.add('on')}});lb.textContent=(k?'Depois':'Antes')+' · Open Space';let n=0;tset(0);clearInterval(iv);iv=setInterval(()=>tset(++n),1000);cam.classList.add('on')};
+const ai=C.querySelector('.cl-ai'),ck=ai.querySelector('.cl-ck'),res=ai.querySelector('.cl-res'),dp=ai.querySelector('.cl-dp'),ex=C.querySelector('.cl-ex');
+const EX=[{n:'limpeza aceita',img:1,ck:[[1,'Chão sem papéis e sem lixo'],[1,'Cadeiras alinhadas nas mesas'],[1,'Mesas livres'],[1,'Lixeira esvaziada']],
+  r:[1,'Limpeza aceita','Registrada às 09:52 com os dois vídeos.']},
+ {n:'limpeza mal feita',img:2,ck:[[0,'Chão sem papéis e sem lixo','papéis perto da entrada'],[1,'Cadeiras alinhadas nas mesas'],[1,'Mesas livres'],[0,'Lixeira esvaziada','lixeira cheia, com lixo ao redor'],[0,'Corredor livre','caixas no caminho']],
+  r:[0,'Limpeza rejeitada','Volta para a equipe refazer. O fiscal é avisado.']}];
+let ei=0;
+const open=k=>{const j=k?EX[ei].img:0;ci.forEach((im,i)=>{im.classList.remove('on');if(i===j){void im.offsetWidth;im.classList.add('on')}});lb.textContent=(k?'Depois':'Antes')+' · Open Space';let n=0;tset(0);clearInterval(iv);iv=setInterval(()=>tset(++n),1000);cam.classList.add('on')};
 const close=k=>{clearInterval(iv);cam.classList.remove('on');rec[k].classList.add('off')};
+const valid=()=>{const e=EX[ei];dp.src=ci[e.img].getAttribute('src');ck.innerHTML=e.ck.map(c=>`<li class="${c[0]?'ok':'no'}"><b>${c[0]?'✓':'✕'}</b><span>${c[1]}${c[2]?'<small>'+c[2]+'</small>':''}</span></li>`).join('');
+ res.className='cl-res '+(e.r[0]?'ok':'no');res.innerHTML=e.r[1]+'<small>'+e.r[2]+'</small>';ai.classList.add('on');sOn(3);
+ [...ck.children].forEach((li,i)=>at(500+i*500,()=>li.classList.add('in')));at(600+e.ck.length*500,()=>res.classList.add('in'))};
 const fit=()=>{const st=C.querySelector('.cl-stage'),w=C.querySelector('.cl-wrap').clientWidth-32;st.style.setProperty('--k',Math.max(.55,Math.min(1,(innerHeight-190)/700,w/344)).toFixed(3))};
 fit();addEventListener('resize',fit);
 function loop(){
- tm.forEach(clearTimeout);tm=[];clearInterval(iv);cam.classList.remove('on');
- nav.classList.remove('off');rec.forEach(r=>r.classList.remove('off'));go(0,1);mv(470,900,0);
+ tm.forEach(clearTimeout);tm=[];clearInterval(iv);cam.classList.remove('on');ai.classList.remove('on');
+ ex.textContent='Exemplo '+(ei+1)+' de 2 · '+EX[ei].n;
+ rec.forEach(r=>r.classList.remove('off'));go(0,1);mv(470,900,0);
  at(500,()=>mv(315,624));at(1600,()=>tap(315,624));at(2000,()=>go(1));
  at(2900,()=>mv(195,330));at(4000,()=>tap(195,330));at(4400,()=>go(2));
  at(5200,()=>mv(110,497));at(6200,()=>tap(110,497));at(6400,()=>open(0));
  at(6900,()=>mv(195,720));at(8900,()=>tap(195,720));at(9100,()=>close(0));
  at(9700,()=>mv(280,497));at(10700,()=>tap(280,497));at(10900,()=>open(1));
  at(11400,()=>mv(195,720));at(13400,()=>tap(195,720));at(13600,()=>close(1));
- at(14200,()=>nav.classList.add('off'));at(14800,()=>mv(470,900,0));
- at(17800,loop);
+ at(13900,()=>{mv(470,900,0);valid()});
+ at(20500,()=>{ei=(ei+1)%2;loop()});
 }
-if(RM){go(2,1);nav.classList.add('off');rec.forEach(r=>r.classList.add('off'));hand.style.display='none'}
+if(RM){go(2,1);rec.forEach(r=>r.classList.add('off'));hand.style.display='none';valid()}
 else new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();loop()}},{threshold:.3}).observe(C);
 }
 })();
