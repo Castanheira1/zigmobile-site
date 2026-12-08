@@ -110,19 +110,161 @@ figure.duo .spec .table{margin-top:12px;font-size:15px}
 figure.duo .spec .table tbody tr{cursor:default}
 figure.duo .spec .table tbody tr:hover td{background:none}
 figure.duo figcaption{grid-column:1/-1}
-.demo .dm-img{position:relative;aspect-ratio:16/10;background:#e9ebee;overflow:hidden}
-.demo .dm-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
-.demo .dm-img img.on{opacity:1}
-.dm-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
-.dm-steps li{position:relative;border-right:1px solid var(--line)}
-.dm-steps li:last-child{border-right:0}
-.dm-steps button{display:block;width:100%;text-align:left;background:none;border:0;padding:14px 16px 16px;color:inherit;cursor:pointer}
-.dm-steps span{font-size:13px;font-weight:600;color:var(--blue)}
-.dm-steps b{display:block;color:var(--navy);font-weight:600;margin:2px 0 4px}
-.dm-steps small{display:block;font-size:13px;color:var(--muted);line-height:1.45}
-.dm-steps li.on{background:var(--paper)}
-.dm-steps i{position:absolute;left:0;top:-1px;height:2px;width:0;background:var(--navy)}
-.dm-steps li.on i{animation:dmbar 5s linear forwards}
+/* Zig Electron: demonstração animada */
+figure.elx{max-width:1180px;margin-left:auto;margin-right:auto}
+.elx-main{display:grid;grid-template-columns:minmax(0,1fr) 300px;align-items:start}
+.elx-stage{position:relative;aspect-ratio:8/5;overflow:hidden;background:#e9ecef;border-right:1px solid var(--line)}
+.elx-cv{position:absolute;left:0;top:0;width:960px;height:600px;transform-origin:0 0;font:13px/1.4 "Segoe UI",system-ui,sans-serif;color:#1f2a37}
+.elx-side{padding:20px 20px 16px}
+.elx-side .k{font-size:13px;color:var(--muted);margin:0}
+.elx-side h3{font-size:20px;line-height:1.25;font-weight:600;color:var(--navy);margin:6px 0 8px}
+.elx-side .d{font-size:14.5px;line-height:1.5;color:var(--text);margin:0 0 14px}
+.elx-side ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);font-size:13.5px;line-height:1.4}
+.elx-side li{display:grid;grid-template-columns:44px 1fr;gap:6px;padding:8px 0;border-bottom:1px solid #e6e9ed;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
+.elx-side li.in{opacity:1;transform:none}
+.elx-side time{color:var(--muted);font-variant-numeric:tabular-nums}
+.elx-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--line)}
+.elx-steps li{position:relative;border-right:1px solid var(--line)}
+.elx-steps li:last-child{border-right:0}
+.elx-steps button{display:block;width:100%;height:100%;text-align:left;background:none;border:0;padding:10px 12px 12px;font:inherit;font-size:14px;line-height:1.3;color:var(--muted);cursor:pointer}
+.elx-steps button span{display:block;font-size:12.5px;font-weight:600;color:var(--blue)}
+.elx-steps li.on{background:var(--paper)}
+.elx-steps li.on button{color:var(--navy);font-weight:600}
+.elx-steps i{position:absolute;left:0;top:-1px;height:2px;width:0;background:var(--navy)}
+.elx-steps li.on i{animation:dmbar 9s linear forwards}
+.elx-cv .ab{position:absolute}
+.elx-cv .f{opacity:0;transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.elx-cv div.f,.elx-cv tr.f,.elx-cv p.f{transform:translateY(8px)}
+.elx-cv .f.in{opacity:1;transform:none}
+.elx-cv .pn{background:#fff;border:1px solid #d6dbe1}
+.elx-cv .pn>img,.elx-cv .zm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.elx-cv table{width:100%;border-collapse:collapse;font-size:13px}
+.elx-cv th{font-size:12.5px;font-weight:600;color:#5d6876;text-align:left;padding:7px 10px;background:#f5f6f8;border-bottom:1px solid #d6dbe1}
+.elx-cv td{padding:7px 10px;border-bottom:1px solid #e6e9ed}
+.elx-cv tr:last-child td{border-bottom:0}
+.elx-cv tr.hl td{background:#fffaf0}
+.elx-cv .sl{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 6px;border:1px solid;white-space:nowrap;line-height:1.4}
+.elx-cv .sl.ok{color:#1d6542;background:#f2f8f4;border-color:#b5d4c2}
+.elx-cv .sl.cr{color:#a32d22;background:#fbf1f0;border-color:#e5b9b4}
+.elx-cv .sl.wa{color:#6a5414;background:#faf7ee;border-color:#dccfa6}
+.elx-cv .sl.in{color:#1f4f86;background:#f0f5fb;border-color:#b9cde6}
+.elx-cv .hd{display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid #d6dbe1;background:#f5f6f8;color:#5d6876;font-size:12.5px}
+.elx-cv .hd b{color:#13243a;font-size:13px}
+.elx-cv .hd span{margin-left:auto}
+.elx-cv .hd i{display:inline-block;width:10px;height:10px;background:#13243a}
+.elx-cv .hd i.k2{background:#9dbbe0}
+.elx-cv svg{display:block;width:100%}
+.elx-cv .tg{background:#fff;border:1px solid #c9d0d8;padding:6px 10px;font-size:12.5px;line-height:1.35;white-space:nowrap;color:#5d6876;z-index:2}
+.elx-cv .tg b{display:block;color:#13243a;font-size:13px}
+.elx-cv .tg .sl{display:table;margin-top:4px}
+.elx-cv svg.ov{position:absolute;left:0;top:0;width:960px;height:600px;pointer-events:none;z-index:1}
+.elx-cv .dr{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s ease,opacity .2s}
+.elx-cv .dr.in{stroke-dashoffset:0}
+.elx-cv .ring{transform-box:fill-box;transform-origin:center;transform:scale(2.4)}
+.elx-cv .bar{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:opacity .3s,transform 1s cubic-bezier(.2,.7,.2,1)}
+.elx-cv .ph{width:236px;height:470px;background:#111a24;border-radius:30px;padding:11px 10px}
+.elx-cv .ph .sc{height:100%;background:#fff;border-radius:20px;overflow:hidden}
+.elx-cv .ph .sb{height:28px;background:#13243a;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:space-between;padding:0 14px}
+.elx-cv .ph .ap{padding:10px 11px;font-size:12px;line-height:1.35}
+.elx-cv .ph h4{font-size:13px;font-weight:600;color:#13243a;margin:0 0 7px}
+.elx-cv .ph img{display:block;width:100%;border:1px solid #d6dbe1}
+.elx-cv .ph td{padding:4px 8px;font-size:12px}
+.elx-cv .msg{border:1px solid #d6dbe1;background:#f7f8fa;padding:6px 8px;margin-top:7px}
+.elx-cv .msg b{color:#13243a}
+.elx-cv .msg.me{background:#e9f1fb;border-color:#c5d7ee;margin-left:22px}
+.elx-cv .bt{margin-top:10px;background:#13243a;color:#fff;text-align:center;padding:8px;font-weight:600}
+.elx-cv div.nt2.f{transform:translateY(-30px);border:1px solid #d6dbe1;background:#f7f8fa;padding:8px 9px}
+.elx-cv div.nt2.f.in{transform:none}
+.elx-cv .nt2 small{display:block;color:#5d6876;font-size:11px}
+.elx-cv .nt2 b{display:block;color:#a32d22}
+.elx-cv .th{position:relative;background:#111;margin-bottom:8px;overflow:hidden;height:150px}
+.elx-cv .th img{height:150px;object-fit:cover;border:0}
+.elx-cv .th .rv{clip-path:inset(0 0 100% 0);transition:clip-path 1.2s linear,opacity .2s}
+.elx-cv .th .rv.in{clip-path:inset(0)}
+.elx-cv .th .x{position:absolute;color:#fff;font-weight:600;font-size:12px;text-shadow:0 0 3px #000}
+.elx-cv .th .bb{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);color:#fff;font-size:10.5px;display:flex;justify-content:space-between;padding:3px 8px}
+.elx-cv .fk{width:190px;height:62px;background:#8d9298;border-radius:12px;display:flex;align-items:center;gap:12px;padding:0 12px;box-shadow:inset 0 -3px 0 #767b81,inset 0 2px 0 #a4a9ae}
+.elx-cv .fk .ln{width:44px;height:44px;border-radius:9px;background:#b9bdc2;display:flex;align-items:center;justify-content:center;flex:none}
+.elx-cv .fk .ln:after{content:"";width:32px;height:32px;border-radius:50%;background:#26302f;box-shadow:inset 3px 3px 0 #4d5a5c}
+.elx-cv .fk .lb{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.elx-cv .fk .lg{background:#ffc20e;color:#111;font:900 15px/1 "Arial Black",Arial,sans-serif;letter-spacing:.03em;padding:4px 8px 3px;border:1.5px solid #fff;outline:1px solid #b8bcc0}
+.elx-cv .fk .md{font:italic 700 11px/1 Arial,sans-serif;color:#2b2f33}
+.elx-cv .fk .md small{font:600 7.5px/1 Arial,sans-serif;letter-spacing:.04em;margin-left:3px}
+.elx-cv .fl{position:absolute;inset:0;background:#fff;transition:opacity 1s .3s}
+.elx-cv .in>.fl{opacity:0}
+.elx-cv .scan{position:absolute;left:0;right:0;top:0;height:3px;background:#2f7de1;box-shadow:0 0 12px 2px rgba(47,125,225,.45)}
+.elx-cv .scan.in{animation:elscan 1.8s ease-in-out forwards}
+@keyframes elscan{0%{top:0;opacity:1}90%{opacity:1}100%{top:100%;opacity:0}}
+.elx-cv .sh{width:452px;height:560px;background:#fff;border:1px solid #d6dbe1}
+.elx-cv .doc{padding:18px 24px;font-size:11.5px;line-height:1.45}
+.elx-cv .doc .dh{display:flex;justify-content:space-between;border-bottom:2px solid #13243a;padding-bottom:8px;margin-bottom:10px}
+.elx-cv .doc .dh small{display:block;font-size:11px;color:#5d6876}
+.elx-cv .doc .dh b{font-size:16px;font-weight:600}
+.elx-cv .doc .dh .r{text-align:right;font-size:11px;color:#5d6876}
+.elx-cv .doc b{color:#13243a}
+.elx-cv .doc p{margin:2px 0 9px}
+.elx-cv .doc table{margin:5px 0 9px;font-size:11.5px;border:1px solid #d6dbe1}
+.elx-cv .doc td,.elx-cv .doc th{padding:5px 8px}
+.elx-cv .doc .sg{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:22px;font-size:11px;color:#5d6876}
+.elx-cv .doc .sg span{border-top:1px solid #1f2a37;padding-top:4px}
+.elx-cv .nt{padding:10px 12px;font-size:12.5px;color:#5d6876}
+.elx-cv .nr{padding:10px 12px}
+.elx-cv .nr>b{display:block;color:#13243a;margin-bottom:6px}
+.elx-cv .nr p{margin:0;padding:7px 0;border-top:1px solid #e6e9ed;font-size:12px;color:#5d6876}
+.elx-cv .nr p b{display:block;color:#13243a}
+.elx-cv .rnc .ev{display:grid;grid-template-columns:200px 1fr;gap:0 18px;padding:12px 14px}
+.elx-cv .rnc dl{grid-column:2;grid-row:1/3;margin:0}
+.elx-cv .rnc dt{font-size:12px;color:#5d6876;margin-top:6px}
+.elx-cv .rnc dd{margin:1px 0 0;font-size:12.5px;padding-bottom:6px;border-bottom:1px solid #e6e9ed}
+.elx-cv .rnc small{display:block;font-size:11px;color:#5d6876;margin:3px 0 8px}
+.elx-cv .th2{position:relative}
+.elx-cv .th2 img{display:block;width:100%;height:96px;object-fit:cover}
+.elx-cv .th2 span{position:absolute;right:6px;top:6px;background:rgba(11,22,38,.85);color:#fff;font-size:11px;font-weight:600;padding:2px 6px}
+.elx-cv .xf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.elx-cv .cap{font-size:13px;color:#5d6876}
+.elx-cv .cap b{color:#13243a}
+.elx-cv .cu{transition:left 1.4s cubic-bezier(.4,.1,.2,1),top 1.4s cubic-bezier(.4,.1,.2,1);z-index:3}
+.elx-cv .cu span{position:absolute;left:18px;top:18px;background:#2f7de1;color:#fff;font-size:11.5px;padding:2px 7px;white-space:nowrap;font-weight:600}
+.elx-cv .stt .sl,.elx-cv .stt.in .s0{display:none}
+.elx-cv .stt.in .sl{display:inline-block}
+.elx-cv .s0{color:#5d6876;font-size:12px}
+/* Zig Clean: iPhone */
+.cl-wrap{display:grid;grid-template-columns:370px minmax(0,440px);justify-content:center;gap:56px;align-items:center;padding:40px 32px 36px;overflow:hidden;background:var(--paper)}
+.cl-stage{position:relative;width:344px;height:700px;justify-self:center}
+.cl-ph{position:relative;width:344px;padding:12px;background:#1b2028;border-radius:54px;box-shadow:0 0 0 1px #3a424d,0 12px 28px rgba(19,36,58,.14)}
+.cl-scr{position:relative;width:320px;height:676px;border-radius:42px;overflow:hidden;background:#f4eee7}
+.cl-in{position:absolute;left:0;top:0;width:390px;height:824px;transform:scale(.820513);transform-origin:0 0}
+.cl-bar{position:absolute;left:0;right:0;top:0;height:44px;display:flex;align-items:center;justify-content:space-between;padding:4px 30px 0 40px;font:600 16px/1 -apple-system,"Segoe UI",sans-serif;color:#111;background:#f4eee7;z-index:2}
+.cl-bar .isl{position:absolute;left:50%;top:9px;width:118px;height:32px;margin-left:-59px;background:#000;border-radius:18px}
+.cl-bar .ic{display:flex;align-items:flex-end;gap:2px}
+.cl-bar .ic i{width:3px;background:#111;border-radius:1px}
+.cl-bar .ic i:nth-child(1){height:5px}.cl-bar .ic i:nth-child(2){height:7px}.cl-bar .ic i:nth-child(3){height:9px}.cl-bar .ic i:nth-child(4){height:11px}
+.cl-bar .ic b{position:relative;width:24px;height:12px;border:1.5px solid #111;border-radius:4px;margin-left:7px}
+.cl-bar .ic b:after{content:"";position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:65%;background:#111;border-radius:1.5px}
+.cl-v{position:absolute;left:0;top:44px;width:390px;height:780px;overflow:hidden}
+.cl-s{position:absolute;inset:0;transform:translateX(100%);transition:transform .45s cubic-bezier(.3,.7,.2,1)}
+.cl-s.on{transform:none}
+.cl-s.out{transform:translateX(-30%)}
+.cl-s.inst{transition:none}
+.cl-s img{display:block;width:390px;height:780px}
+.cl-nav{position:absolute;left:0;right:0;bottom:0;height:86px;background:url(midia/clean-passo2.jpg) 0 100%/390px 780px;transition:opacity .4s}
+.cl-nav.off{opacity:0}
+.cl-home{position:absolute;left:128px;bottom:8px;width:134px;height:5px;border-radius:3px;background:#111;z-index:2}
+.cl-rip{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(19,36,58,.3);opacity:0;pointer-events:none;z-index:4}
+.cl-rip.go{animation:clrip .6s ease-out}
+@keyframes clrip{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(1.6)}}
+.cl-hand{position:absolute;left:0;top:0;width:286px;height:319px;z-index:5;pointer-events:none;opacity:0;transition:transform .9s cubic-bezier(.45,.05,.25,1),opacity .4s;filter:drop-shadow(0 6px 10px rgba(0,0,0,.16))}
+.cl-hand .p{transition:transform .15s;transform-origin:88px 20px}
+.cl-hand.tap .p{transform:scale(.95)}
+.cl-steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.cl-steps li{position:relative;padding:16px 0 16px 20px;border-bottom:1px solid var(--line);color:var(--muted);opacity:.55;transition:opacity .3s}
+.cl-steps li.on{opacity:1;color:var(--text)}
+.cl-steps span{font-size:13px;font-weight:600;color:var(--blue)}
+.cl-steps b{display:block;color:var(--navy);font-weight:600;margin:2px 0 4px;font-size:17px}
+.cl-steps small{display:block;font-size:14.5px;line-height:1.5}
+.cl-steps i{position:absolute;left:0;top:0;width:2px;height:0;background:var(--navy);transition:height .4s}
+.cl-steps li.on i{height:100%}
+figure.shot figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line)}
 @keyframes dmbar{to{width:100%}}
 .tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
 .tl li{padding:16px;border-right:1px solid var(--line)}
@@ -130,7 +272,6 @@ figure.duo figcaption{grid-column:1/-1}
 .tl-img{display:block;width:100%;padding:0;border:1px solid var(--line);background:#eef1f4;cursor:zoom-in}
 .tl-img img{aspect-ratio:4/5;object-fit:cover}
 .sq .tl-img img{aspect-ratio:1}
-#tilesClean .tl{grid-template-columns:repeat(3,1fr)}
 .tl span{display:block;margin-top:12px;font-size:13px;font-weight:600;color:var(--blue)}
 .tl b{display:block;color:var(--navy);font-weight:600;margin:2px 0 4px}
 .tl small{display:block;font-size:13px;color:var(--muted);line-height:1.45}
@@ -143,12 +284,6 @@ dialog.zoom img{display:block;max-width:94vw;max-height:calc(94vh - 44px);width:
 dialog.zoom form{display:flex;justify-content:flex-end;border-bottom:1px solid var(--line)}
 dialog.zoom button{background:none;border:0;padding:10px 16px;font:inherit;color:var(--navy);cursor:pointer}
 
-#demoEl .dm-img{aspect-ratio:1600/840;background:#eef1f4}
-#demoEl .dm-steps{grid-template-columns:repeat(7,1fr)}
-#demoEl .dm-steps button{padding:12px 12px 14px}
-#demoEl .dm-steps small{font-size:12.5px}
-#demoEl .dm-steps li.on i{animation-duration:7s}
-figure.shot figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line)}
 
 /* Como começar e contato */
 .sec{border-top:1px solid var(--line);padding:64px 0 72px}
@@ -204,16 +339,16 @@ footer a:hover{color:#fff}
  .start div:nth-child(n+3){margin-top:0}
  .form{grid-template-columns:1fr}
  .ilus-sc{overflow-x:auto}
- .dm-steps{grid-template-columns:1fr 1fr}
- .dm-steps li:nth-child(2){border-right:0}
- .dm-steps li:nth-child(n+3){border-top:1px solid var(--line)}
- #demoEl .dm-steps{grid-template-columns:1fr 1fr}
- #demoEl .dm-steps li{border-top:1px solid var(--line);border-right:1px solid var(--line)}
- #demoEl .dm-steps li:nth-child(-n+2){border-top:0}
- #demoEl .dm-steps li:nth-child(2n){border-right:0}
- .tl,#tilesClean .tl{grid-template-columns:1fr 1fr}
+ .tl{grid-template-columns:1fr 1fr}
  .tl li:nth-child(2n){border-right:0}
  .tl li:nth-child(n+3){border-top:1px solid var(--line)}
+ .elx-main{grid-template-columns:1fr}
+ .elx-stage{border-right:0;border-bottom:1px solid var(--line)}
+ .elx-side{padding:16px}
+ .elx-steps{display:flex;overflow-x:auto}
+ .elx-steps li{flex:0 0 118px}
+ .cl-wrap{grid-template-columns:1fr;gap:28px;padding:28px 16px}
+ .cl-stage{transform:scale(.84);transform-origin:50% 0;margin-bottom:-112px}
  figure.duo{grid-template-columns:1fr}
  figure.duo img{border-right:0;border-bottom:1px solid var(--line)}
  figure.duo .spec{padding:20px 16px}
@@ -304,13 +439,31 @@ footer a:hover{color:#fff}
      <div><span>3</span><p>Gestor e fiscal veem no painel o que foi feito, quando e por quem.</p></div>
     </div>
    </div>
-   <figure class="shot tiles" id="tilesClean">
-    <ol class="tl">
-     <li><button type="button" class="tl-img" data-full="midia/clean-passo1.jpg" aria-label="Ampliar: Rota do turno"><img src="midia/clean-passo1-p.jpg" alt="App da equipe: lista de locais da rota com programado, realizado e falta" loading="lazy" width="480" height="600"></button><span>1</span><b>Rota do turno</b><small>A equipe vê os locais do dia, o que já foi feito e o que falta.</small></li>
-     <li><button type="button" class="tl-img" data-full="midia/clean-passo2.jpg" aria-label="Ampliar: Escolhe o local"><img src="midia/clean-passo2-p.jpg" alt="App da equipe: ícones das salas do local escolhido e relógio da atividade" loading="lazy" width="480" height="600"></button><span>2</span><b>Escolhe o local</b><small>Cada sala aparece com o seu ícone: salão, auditório, copa, vestiário.</small></li>
-     <li><button type="button" class="tl-img" data-full="midia/clean-passo3.jpg" aria-label="Ampliar: Antes e depois em vídeo"><img src="midia/clean-passo3-p.jpg" alt="App da equipe: vídeos do antes e do depois salvos e aviso de tempo abaixo do esperado" loading="lazy" width="480" height="600"></button><span>3</span><b>Antes e depois em vídeo</b><small>O app grava o antes e o depois e avisa quando o tempo ficou abaixo do mínimo da sala.</small></li>
-    </ol>
-    <figcaption>Telas reais do app da equipe de limpeza, com nomes de pessoas e locais fictícios. Toque na imagem para ampliar.</figcaption>
+   <figure class="shot clx" id="clx">
+    <div class="cl-wrap">
+     <div class="cl-stage" role="img" aria-label="iPhone com o app da equipe: escolhe a rota, toca no local e grava o antes e o depois">
+      <div class="cl-ph"><div class="cl-scr"><div class="cl-in">
+       <div class="cl-bar"><span>9:41</span><i class="isl"></i><span class="ic"><i></i><i></i><i></i><i></i><b></b></span></div>
+       <div class="cl-v"><div class="cl-s on"><img src="midia/clean-passo1.jpg" alt="" width="780" height="1560"></div><div class="cl-s"><img src="midia/clean-passo2.jpg" alt="" width="780" height="1560" loading="lazy"></div><div class="cl-s"><img src="midia/clean-passo3.jpg" alt="" width="780" height="1560" loading="lazy"><div class="cl-nav"></div></div></div>
+       <i class="cl-home"></i>
+      </div></div></div>
+      <i class="cl-rip"></i>
+      <svg class="cl-hand" viewBox="-40 0 260 290" aria-hidden="true"><g class="p"><g transform="rotate(-18 40 18)">
+       <path d="M24 132V34a16 16 0 0 1 32 0V132" fill="#e8c3a7" stroke="#b98d72" stroke-width="1.5"/>
+       <path d="M31 34a9 9 0 0 1 18 0v12a9 5 0 0 1-18 0Z" fill="#f3dccb" stroke="#c9a189"/>
+       <path d="M24 116C18 150 18 196 30 226L32 290H134L136 230C150 202 154 168 146 138C143 124 132 118 122 124C120 108 106 102 96 110C92 96 78 94 70 104C66 98 60 98 56 104" fill="#e5bfa2" stroke="#b98d72" stroke-width="1.5"/>
+       <path d="M24 146C8 144 0 160 6 172C14 188 30 194 44 186" fill="#e5bfa2" stroke="#b98d72" stroke-width="1.5"/>
+       <path d="M32 78h16M33 84h14M62 122c5-4 9-4 13 0M94 120c5-4 9-4 13 0" stroke="#c49a80" stroke-width="1.2" fill="none"/>
+       <rect x="22" y="246" width="124" height="44" fill="#13243a"/>
+      </g></g></svg>
+     </div>
+     <ol class="cl-steps">
+      <li class="on"><i></i><span>1</span><b>Rota do turno</b><small>A equipe vê os locais do dia, o que já foi feito e o que falta, e toca em Iniciar.</small></li>
+      <li><i></i><span>2</span><b>Escolhe o local</b><small>Cada sala aparece com o seu ícone: salão, auditório, copa, vestiário.</small></li>
+      <li><i></i><span>3</span><b>Antes e depois em vídeo</b><small>O app grava o antes e o depois e avisa quando o tempo ficou abaixo do mínimo da sala.</small></li>
+     </ol>
+    </div>
+    <figcaption>App real da equipe de limpeza, com nomes de pessoas e locais fictícios.</figcaption>
    </figure>
   </div>
  </section>
@@ -336,26 +489,21 @@ footer a:hover{color:#fff}
      </ul>
     </div>
    </div>
-   <figure class="shot demo" id="demoEl" data-t="7000">
-    <div class="dm-img">
-     <img class="on" src="midia/electron-passo1.jpg" alt="Foto do quadro QD-03 comparada com o unifilar original R00, com tabela de divergências">
-     <img src="midia/electron-passo2.jpg" alt="Termografia da Fluke iSee com a fase C a 82,7 °C e gráfico das correntes por fase" loading="lazy">
-     <img src="midia/electron-passo3.jpg" alt="Modelo 3D do quadro com o disjuntor geral trocado, a carga nova e o DPS ausente marcados" loading="lazy">
-     <img src="midia/electron-passo4.jpg" alt="Verificação do unifilar e decisão entre atualizar o projeto ou criar um novo" loading="lazy">
-     <img src="midia/electron-passo5.jpg" alt="Relatório técnico de inspeção com constatações, recomendações e referências ABNT" loading="lazy">
-     <img src="midia/electron-passo6.jpg" alt="Relatório de não conformidade com evidências de termografia e correntes, ação corretiva e prazo" loading="lazy">
-     <img src="midia/electron-passo7.jpg" alt="Modelo 3D do projeto R01 com o DPS inserido, unifilar R01 e tarefas executadas pelos agentes" loading="lazy">
+   <figure class="shot elx" id="elx">
+    <div class="elx-main">
+     <div class="elx-stage" role="img" aria-label="Demonstração animada da inspeção do quadro QD-03, da foto de campo ao projeto R01"><div class="elx-cv"></div></div>
+     <div class="elx-side"><p class="k">Passo 1 de 7 · QD-03, casa de bombas</p><h3>A foto bate com o projeto?</h3><p class="d"></p><ol></ol></div>
     </div>
-    <ol class="dm-steps">
-     <li class="on"><button type="button"><span>1</span><b>Foto e projeto</b><small>O eletricista envia a foto e o agente confere com o projeto original.</small></button><i></i></li>
-     <li><button type="button"><span>2</span><b>Termografia e correntes</b><small>Fluke iSee e alicate: o agente confere o balanceamento das fases.</small></button><i></i></li>
-     <li><button type="button"><span>3</span><b>O que mudou</b><small>Componentes trocados e cargas novas apontados no modelo 3D.</small></button><i></i></li>
-     <li><button type="button"><span>4</span><b>Unifilar</b><small>O agente verifica se existe unifilar e se o projeto está atualizado.</small></button><i></i></li>
-     <li><button type="button"><span>5</span><b>Relatório técnico</b><small>Constatações e recomendações pelas normas ABNT.</small></button><i></i></li>
-     <li><button type="button"><span>6</span><b>Não conformidades</b><small>Um relatório por problema, com evidência, ação e prazo.</small></button><i></i></li>
-     <li><button type="button"><span>7</span><b>Projeto R01</b><small>Os agentes executam o projeto. Sem projeto, criam um.</small></button><i></i></li>
+    <ol class="elx-steps">
+     <li class="on"><button type="button"><span>1</span>Foto e projeto</button><i></i></li>
+     <li><button type="button"><span>2</span>Termografia e correntes</button><i></i></li>
+     <li><button type="button"><span>3</span>O que mudou</button><i></i></li>
+     <li><button type="button"><span>4</span>Unifilar</button><i></i></li>
+     <li><button type="button"><span>5</span>Relatório técnico</button><i></i></li>
+     <li><button type="button"><span>6</span>Não conformidades</button><i></i></li>
+     <li><button type="button"><span>7</span>Projeto R01</button><i></i></li>
     </ol>
-    <figcaption>Inspeção de um quadro em sete passos, do campo ao projeto atualizado. Dados de demonstração; modelo 3D ilustrativo.</figcaption>
+    <figcaption>Inspeção de um quadro em sete passos, do campo ao projeto atualizado. Clique num passo para rever. Dados de demonstração; modelo 3D ilustrativo.</figcaption>
    </figure>
    <figure class="shot ilus">
     <div class="ilus-sc">
@@ -623,12 +771,6 @@ document.querySelectorAll('.cw').forEach(w=>{const f=w.querySelector('iframe');c
  const im=d.querySelector('img');document.addEventListener('click',e=>{const b=e.target.closest('.tl-img');if(b){im.src=b.dataset.full;im.alt=b.querySelector('img').alt;d.showModal()}else if(e.target===d)d.close()});
 })();
 
-document.querySelectorAll('figure.demo').forEach(f=>{
- const im=[...f.querySelectorAll('.dm-img img')],st=[...f.querySelectorAll('.dm-steps li')],T=+f.dataset.t||5000;let i=0,t=null;
- const go=n=>{i=n;im.forEach((e,k)=>e.classList.toggle('on',k===i));st.forEach((e,k)=>{e.classList.remove('on');if(k===i){void e.offsetWidth;e.classList.add('on')}});clearTimeout(t);t=setTimeout(()=>go((i+1)%im.length),T)};
- st.forEach((e,k)=>e.querySelector('button').addEventListener('click',()=>go(k)));
- new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();go(0)}},{threshold:.3}).observe(f);
-});
 
 function fallback(r,message,subject,intro){
  const href='mailto:'+CONTACT_EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(message);
@@ -662,5 +804,6 @@ $('#lead').addEventListener('submit',async e=>{
  }finally{btn.disabled=false;btn.textContent='Enviar'}
 });
 </script>
+<script src="demos.js" defer></script>
 </body>
 </html>
