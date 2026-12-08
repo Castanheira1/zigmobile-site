@@ -99,7 +99,8 @@ h1{font-size:clamp(34px,4.2vw,54px);line-height:1.08;font-weight:600;letter-spac
 .prod .cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:28px}
 .prod .cta small{color:var(--muted);font-size:13px}
 figure.shot{margin-top:40px;border:1px solid var(--line);background:#fff}
-figure.shot img{display:block;width:100%;height:auto}
+figure.shot img,figure.shot video{display:block;width:100%;height:auto}
+figure.shot video{background:#13243a}
 figure.shot figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line)}
 
 /* Como começar e contato */
@@ -241,6 +242,12 @@ footer a:hover{color:#fff}
      <div><span>3</span><p>Gestor e fiscal veem no painel o que foi feito, quando e por quem.</p></div>
     </div>
    </div>
+   <figure class="shot">
+    <video controls muted playsinline preload="none" poster="midia/zig-clean-demo.jpg">
+     <source src="midia/zig-clean-demo.mp4" type="video/mp4">
+    </video>
+    <figcaption>Zig Clean em operação, em pouco mais de 1 minuto: andamento da rota, radar do turno, desvios aceitos e rejeitados. Telas reais; nomes de pessoas e locais trocados por fictícios.</figcaption>
+   </figure>
   </div>
  </section>
 
