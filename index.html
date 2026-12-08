@@ -51,12 +51,29 @@ h1,h2,h3,p,ul,figure{margin:0}
 h1{font-size:clamp(34px,4.2vw,54px);line-height:1.08;font-weight:600;letter-spacing:-1.2px;color:var(--navy)}
 .hero p{font-size:18px;color:var(--text);margin-top:22px;max-width:560px}
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.proof{border-left:1px solid var(--line);padding-left:40px}
-.proof li{list-style:none;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--text)}
-.proof li:first-child{padding-top:0}
-.proof li:last-child{border-bottom:0}
-.proof b{display:block;color:var(--navy);font-weight:600;font-size:16px}
-.proof ul{padding:0}
+.kick{font-size:15px!important;color:var(--blue)!important;font-weight:500;margin:0 0 14px!important}
+.trust{font-size:14px!important;color:var(--muted)!important;margin-top:18px!important}
+.feed{border:1px solid var(--line);background:#fff}
+.feed-h{display:flex;justify-content:space-between;align-items:baseline;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.feed-h b{font-size:15px;color:var(--navy);font-weight:600}
+.feed ol{list-style:none;margin:0;padding:0;height:384px;overflow:hidden}
+.feed li{height:96px;border-bottom:1px solid var(--line);transition:margin-top .6s cubic-bezier(.2,.7,.2,1),opacity .6s,background-color 1.6s}
+.feed li.new{margin-top:-96px;opacity:0;background:#f2f6fb}
+.feed li.hot{background:#f2f6fb}
+.feed a{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;height:100%;padding:0 16px;color:inherit}
+.feed a:hover .t{color:var(--blue)}
+.feed .th{width:64px;height:64px;object-fit:cover;border:1px solid var(--line);background:#eef1f4}
+.feed .m{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted)}
+.feed .m b{color:var(--navy);font-weight:600}
+.feed .m>span:first-child{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feed a>span{min-width:0}
+.feed .t{font-size:14.5px;line-height:1.35;color:var(--ink);margin:3px 0 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.feed .sl{display:inline-block;font-size:12px;font-weight:500;padding:0 7px;border:1px solid;border-radius:2px;line-height:1.6}
+.feed .ok{color:#1d6542;border-color:#b5d4c2;background:#f2f8f4}
+.feed .cr{color:#a32d22;border-color:#e5b9b4;background:#fbf1f0}
+.feed .wa{color:#6a5414;border-color:#dccfa6;background:#faf7ee}
+.feed .in{color:#1f4f86;border-color:#bccce1;background:#f2f5fa}
+.feed-c{font-size:12.5px!important;color:var(--muted)!important;margin:0!important;padding:9px 16px;border-top:1px solid var(--line);max-width:none!important}
 
 /* Tabela "qual solução" */
 .pick{padding:64px 0}
@@ -354,7 +371,6 @@ footer a:hover{color:#fff}
 @media(max-width:960px){
  .wrap{width:calc(100% - 40px)}
  .hero .cols,.prod .head,.sec .cols{grid-template-columns:1fr;gap:36px}
- .proof{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:24px}
  .start{grid-template-columns:1fr 1fr}
  .start div:nth-child(2){border-right:0;margin-right:0}
  .start div:nth-child(n+3){margin-top:20px}
@@ -385,6 +401,9 @@ footer a:hover{color:#fff}
  .elx-steps{display:flex;overflow-x:auto}
  .elx-steps li{flex:0 0 118px}
  .cl-wrap{grid-template-columns:1fr;gap:28px;padding:28px 16px}
+ .feed ol{height:448px}
+ .feed li{height:112px}
+ .feed li.new{margin-top:-112px}
  figure.duo{grid-template-columns:1fr}
  figure.duo img{border-right:0;border-bottom:1px solid var(--line)}
  figure.duo .spec{padding:20px 16px}
@@ -413,19 +432,19 @@ footer a:hover{color:#fff}
  <section class="hero">
   <div class="wrap cols">
    <div>
-    <h1>Veja o que acontece na sua operação sem precisar ir até lá</h1>
-    <p>A Zig Mobile faz aplicativos para empresas que dependem de equipes em campo. Cada serviço fica registrado com foto, horário e local, e o gestor acompanha tudo em um painel.</p>
+    <p class="kick">Limpeza, inspeção elétrica, carona e ar-condicionado</p>
+    <h1>Você fica sabendo antes do seu cliente reclamar</h1>
+    <p>A IA confere a limpeza pelo vídeo, os agentes atualizam o projeto dos quadros elétricos e o ar-condicionado avisa antes de quebrar. Tudo com prova: vídeo, foto, horário e local.</p>
     <div class="actions">
      <a class="btn" href="#contato" data-demo="">Agendar demonstração</a>
      <a class="btn line" href="#solucoes">Qual solução é para mim?</a>
     </div>
+    <p class="trust">O Zig Actives já está em uso na Vale.</p>
    </div>
-   <div class="proof">
-    <ul>
-     <li><b>Prova do serviço</b>Foto, horário e local de cada atividade, prontos para mostrar ao cliente.</li>
-     <li><b>Menos retrabalho</b>O aplicativo avisa o que falta antes de a equipe sair do local.</li>
-     <li><b>Gestão sem planilha</b>Indicadores e relatórios saem prontos do sistema.</li>
-    </ul>
+   <div class="feed" id="feed">
+    <div class="feed-h"><b>Hoje na sua operação</b><span>avisos em tempo real</span></div>
+    <ol aria-live="off"></ol>
+    <p class="feed-c">Exemplos de avisos dos quatro produtos. Dados de demonstração.</p>
    </div>
   </div>
  </section>

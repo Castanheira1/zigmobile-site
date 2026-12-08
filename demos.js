@@ -185,4 +185,25 @@ function loop(){
 if(RM){go(2,1);rec.forEach(r=>r.classList.add('off'));hand.style.display='none';valid()}
 else new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();loop()}},{threshold:.3}).observe(C);
 }
+/* ---------- Topo: avisos ---------- */
+const F=document.getElementById('feed');
+if(F){
+const ol=F.querySelector('ol'),M='midia/';
+const VAP='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#eef1f4"/><path d="M0 20H64M0 44H64M22 0V64M46 0V64" stroke="#fff" stroke-width="5"/><path d="M12 52C20 44 18 34 30 32S44 22 52 12" fill="none" stroke="#2b5c95" stroke-width="3"/><circle cx="12" cy="52" r="4" fill="#13243a"/><circle cx="52" cy="12" r="4" fill="#13243a"/></svg>');
+const EV=[
+ ['#zig-clean',M+'clean-parcial.jpg','Zig Clean','Open Space, Apoio 3','A IA rejeitou a limpeza: papéis no chão e lixeira cheia','cr','Refazer'],
+ ['#zig-actives',M+'actives-passo3-p.jpg','Zig Actives','Sala de reunião 2','Capacitor do compressor enfraquecendo. Troca agendada antes da quebra','wa','Antes da quebra'],
+ ['#zig-electron',M+'electron-campo.jpg','Zig Electron','QD-03, casa de bombas','O quadro não bate com o projeto: 3 divergências encontradas','in','Projeto R01'],
+ ['#vap',VAP,'VAP','Saída das 17:30','Carona aceita, com foto de quem dirige, do carro e da placa','ok','Registrada'],
+ ['#zig-clean',M+'clean-depois.jpg','Zig Clean','Auditório','A IA aceitou a limpeza, com vídeo do antes e do depois','ok','Aceita'],
+ ['#zig-electron',M+'electron-termica.jpg','Zig Electron','QD-03, casa de bombas','Fase C a 82,7 °C. Não conformidade enviada ao gestor','cr','Crítica'],
+ ['#zig-actives',M+'actives-passo1-p.jpg','Zig Actives','Almoxarifado','Tubo congelando na evaporadora. Manutenção avisada','wa','Alerta']];
+let k=0,mn=9*60+12;
+const row=(e,h)=>{const li=document.createElement('li');li.innerHTML=`<a href="${e[0]}"><img class="th" src="${e[1]}" alt="" loading="lazy"><span><span class="m"><span><b>${e[2]}</b> · ${e[3]}</span><span>${h}</span></span><span class="t">${e[4]}</span><span class="sl ${e[5]}">${e[6]}</span></span></a>`;return li};
+const hh=()=>{mn+=2+(k%3);return String(Math.floor(mn/60)).padStart(2,'0')+':'+String(mn%60).padStart(2,'0')};
+for(let i=0;i<4;i++){ol.prepend(row(EV[k%EV.length],hh()));k++}
+const add=()=>{const li=row(EV[k%EV.length],hh());k++;li.classList.add('new');ol.prepend(li);void li.offsetWidth;li.classList.remove('new');li.classList.add('hot');setTimeout(()=>li.classList.remove('hot'),1800);
+ while(ol.children.length>5)ol.lastChild.remove()};
+if(!RM){let t=setInterval(add,2800);document.addEventListener('visibilitychange',()=>{clearInterval(t);if(!document.hidden)t=setInterval(add,2800)})}
+}
 })();
