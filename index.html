@@ -250,6 +250,97 @@ figure.elx{max-width:1180px;margin-left:auto;margin-right:auto}
 .elx-cv .cap{font-size:13px;color:#5d6876}
 .elx-cv .cap b{color:#102b30}
 .elx-cv .cu{transition:left 1.4s cubic-bezier(.4,.1,.2,1),top 1.4s cubic-bezier(.4,.1,.2,1);z-index:3}
+.elx-cv svg.ov2{position:absolute;left:0;top:0;width:960px;height:600px;pointer-events:none;z-index:2}
+.elx-cv .cimg{position:relative;height:295px;overflow:hidden}
+.elx-cv .cimg img{position:absolute;left:0;top:-20px;width:100%;height:336px;object-fit:cover}
+.elx-cv .tim{position:absolute;left:0;top:34px;right:34px;bottom:0;background:#111}
+.elx-cv .tim img{width:100%;height:100%;object-fit:cover;clip-path:inset(0 0 100% 0);transition:clip-path 1s linear,opacity .2s}
+.elx-cv .tim img.in{clip-path:inset(0)}
+.elx-cv .tsc{position:absolute;right:0;top:34px;bottom:0;width:34px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6px 0;font-size:10px;color:#5d6876}
+.elx-cv .tsc i{flex:1;width:10px;margin:4px 0;background:linear-gradient(#fff6c8,#ffb020,#e0402a,#8a1b8f,#1b1050)}
+.elx-cv .spt{z-index:3}
+.elx-cv .spt i{display:block;width:22px;height:22px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #000}
+.elx-cv .spt span{position:absolute;left:26px;top:1px;background:rgba(0,0,0,.72);color:#fff;font-size:11.5px;font-weight:600;padding:1px 6px;white-space:nowrap}
+.elx-cv .dtb{padding:10px 12px}
+.elx-cv .dtb small{display:block;font-size:12px;color:#5d6876}
+.elx-cv .dtb b{display:block;font-size:22px;font-weight:600;color:#a32d22}
+.elx-cv .cadt{height:24px;background:#1b2026;color:#e6e9ec;font-size:12px;display:flex;align-items:center;padding:0 12px}
+.elx-cv .cadt em{margin-left:auto;font-style:normal;color:#9aa6ae}
+.elx-cv .rb{height:66px;background:#e9ecef;border-bottom:1px solid #c3c9cf}
+.elx-cv .rb .rt{margin:0;height:20px;display:flex;background:#d9dee3;font-size:11.5px}
+.elx-cv .rb .rt span{padding:2px 12px;color:#44505a}
+.elx-cv .rb .rt span.on{background:#e9ecef;color:#102b30;font-weight:600}
+.elx-cv .pn2{display:flex;height:46px}
+.elx-cv .rb .g{display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid #c3c9cf;padding:3px 6px 1px}
+.elx-cv .rb .g>div{display:flex;gap:2px}
+.elx-cv .rb .g small{font-size:9.5px;line-height:1;color:#6a757e;text-align:center}
+.elx-cv .rb [data-k]{display:flex;flex-direction:column;align-items:center;font-size:10px;line-height:1.15;color:#33454a;padding:1px 5px;border:1px solid transparent}
+.elx-cv .rb [data-k] svg{width:16px;height:16px;stroke:#33454a;stroke-width:1.4;fill:none}
+.elx-cv .rb [data-k].on{background:#cfe2f5;border-color:#7fa9d4}
+.elx-cv .lyr{display:flex;align-items:center;gap:6px;width:130px;font-size:11.5px;background:#fff;border:1px solid #b5bdc4;padding:3px 6px;margin-top:2px}
+.elx-cv .lyr i,.elx-cv .prp i{width:10px;height:10px;flex:none;border:1px solid #888}
+.elx-cv .ms{background:#1f252c;overflow:hidden;transition:background .6s}
+.elx-cv .ms svg{display:block}
+.elx-cv .ms .grid{transition:opacity .6s}
+.elx-cv .ms .paper{opacity:0;transition:opacity .6s}
+.elx-cv .ms.pp{background:#8d949b}
+.elx-cv .ms.pp .grid{opacity:0}
+.elx-cv .ms.pp .paper{opacity:1}
+.elx-cv .ms path.q{stroke:#e8e8e8;stroke-width:1.3;fill:none}
+.elx-cv .ms path.qb{stroke:#f2d14b;stroke-width:1.3;fill:none}
+.elx-cv .ms path.qf{stroke:#4fc8e8;stroke-width:1.2;fill:none}
+.elx-cv .ms path.qd{stroke:#6fd36f;stroke-width:1.1;fill:none}
+.elx-cv .ms text{fill:#e8e8e8}
+.elx-cv .ms path{transition:stroke-dashoffset 1s ease,opacity .2s,stroke .6s}
+.elx-cv .ms text{transition:opacity .5s,fill .6s}
+.elx-cv .ms.pp path.q,.elx-cv .ms.pp path.qb,.elx-cv .ms.pp path.qf,.elx-cv .ms.pp path.qd{stroke:#1a1a1a}
+.elx-cv .ms.pp text{fill:#1a1a1a}
+.elx-cv .ms text.rd{fill:#c0392b}
+.elx-cv .q5{margin:0;font-size:13.5px;font-weight:600;color:#102b30}
+.elx-cv .fb{padding:10px 12px;font-size:12.5px;line-height:1.4;color:#5d6876}
+.elx-cv .fb b{display:flex;gap:8px;align-items:center;color:#102b30;font-size:13.5px;margin-bottom:3px}
+.elx-cv .fb.on{border:2px solid #102b30;padding:9px 11px}
+.elx-cv .ph table.ck td{padding:5px 4px;font-size:11px;line-height:1.3;vertical-align:top}
+.elx-cv .ph table.ck td:last-child{text-align:right;color:#1d6542;white-space:nowrap}
+.elx-cv .ph table.ck b{color:#102b30}
+.elx-cv .sq{padding:8px 12px 4px}
+.elx-cv .sq p{margin:0 0 4px;font-size:12.5px}
+.elx-cv .sq span{display:inline-block;width:62px;color:#5d6876}
+.elx-cv .st{display:flex;gap:18px;align-items:center;padding:10px 12px;border-top:1px solid #d6dbe1;font-size:12.5px;color:#5d6876}
+.elx-cv .ms .zg{transform-origin:0 0;transition:transform 1.2s cubic-bezier(.4,.1,.2,1)}
+.elx-cv .ms path.bb{stroke-width:3}
+.elx-cv .ms path.qr{stroke:#ff6b6b;stroke-width:1.1;fill:none}
+.elx-cv .ms.pp path.qr{stroke:#c0392b}
+.elx-cv .ms path.dsh{stroke-dasharray:3 2!important}
+.elx-cv .ms text.rv{fill:#ff6b6b}
+.elx-cv .ms.pp text.rv{fill:#c0392b}
+.elx-cv .ms .ucs{position:absolute;left:8px;bottom:6px;width:40px}
+.elx-cv .ms.pp .ucs{opacity:0}
+.elx-cv .prp{background:#f3f5f6;border-left:1px solid #c3c9cf;font-size:11.5px}
+.elx-cv .prp .h{margin:0;padding:5px 10px;background:#dde2e6;font-weight:600;color:#33454a}
+.elx-cv .prp dl{margin:0;display:grid;grid-template-columns:78px 1fr}
+.elx-cv .prp dt,.elx-cv .prp dd{margin:0;padding:3px 8px;border-bottom:1px solid #e1e5e8}
+.elx-cv .prp dt{color:#6a757e}
+.elx-cv .prp dd{color:#102b30;background:#fff}
+.elx-cv .prp .ly{margin:0;padding:3px 10px;display:flex;align-items:center;gap:7px;color:#33454a}
+.elx-cv .tbs{height:22px;background:#d9dee3;border-top:1px solid #c3c9cf;display:flex;font-size:11.5px}
+.elx-cv .tbs span{padding:3px 12px;color:#44505a;border-right:1px solid #c3c9cf}
+.elx-cv .tbs span.on{background:#fff;color:#102b30;font-weight:600}
+.elx-cv .cmd{background:#2a3037;color:#aab4bc;font:12px/1.35 Consolas,"Segoe UI",monospace;padding:4px 10px;overflow:hidden}
+.elx-cv .cmd p{margin:0;white-space:nowrap}
+.elx-cv .cmd p.cur{color:#fff}
+.elx-cv .stb{height:20px;background:#e9ecef;border-top:1px solid #c3c9cf;display:flex;font-size:10.5px;align-items:center}
+.elx-cv .stb span{padding:0 9px;color:#7a858e;border-right:1px solid #d0d5da}
+.elx-cv .stb span.on{color:#1f6fc4;font-weight:600}
+.elx-cv .stb em{margin-left:auto;padding-right:10px;font-style:normal;color:#7a858e}
+.elx-cv .xh{z-index:4;width:0;height:0;transition:left .35s linear,top .35s linear,opacity .4s}
+.elx-cv .xh:before,.elx-cv .xh:after{content:"";position:absolute;background:#fff}
+.elx-cv .xh:before{left:-22px;top:0;width:44px;height:1px}
+.elx-cv .xh:after{top:-22px;left:0;height:44px;width:1px}
+.elx-cv .xh i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border:1px solid #fff}
+.elx-cv .xh em{position:absolute;left:14px;top:10px;background:#3a424b;color:#fff;border:1px solid #6b757e;font:11px Consolas,monospace;padding:1px 5px;white-space:nowrap;font-style:normal}
+.elx-cv .ms.pp~.xh:before,.elx-cv .ms.pp~.xh:after{background:#1a1a1a}
+.elx-cv .ms.pp~.xh i{border-color:#1a1a1a}
 .elx-cv .cu span{position:absolute;left:18px;top:18px;background:#2f7de1;color:#fff;font-size:11.5px;padding:2px 7px;white-space:nowrap;font-weight:600}
 .elx-cv .stt .sl,.elx-cv .stt.in .s0{display:none}
 .elx-cv .stt.in .sl{display:inline-block}
@@ -370,14 +461,26 @@ textarea{min-height:96px;resize:vertical}
 .direct{margin-top:22px;font-size:15px;color:var(--muted)}
 .direct a{color:var(--blue)}
 
+.who{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;margin-top:36px;max-width:1180px;margin-left:auto;margin-right:auto}
+.who h3{font-size:18px;font-weight:600;color:var(--navy);margin:0 0 12px}
+.who table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.45;background:#fff;border:1px solid var(--line)}
+.who th{text-align:left;font-size:13.5px;font-weight:600;color:var(--muted);background:var(--paper);padding:9px 12px;border-bottom:1px solid var(--line)}
+.who td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--text)}
+.who td:first-child{font-weight:600;color:var(--navy);white-space:nowrap}
+.who tr:last-child td{border-bottom:0}
+.who p{font-size:14.5px;color:var(--text);margin:12px 0 0}
+.who .easy ul{margin:0 0 18px;padding:0;list-style:none;border-top:1px solid var(--line)}
+.who .easy li{padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.45;color:var(--text)}
 footer{background:var(--navy);color:#b6c8c8;font-size:14px;padding:28px 0}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 footer .brand{color:#fff;font-size:16px}
+footer .tm{flex-basis:100%;margin:6px 0 0;font-size:12.5px;color:#8fa6a6}
 footer .brand span{color:#fff}
 footer nav{display:flex;gap:22px;flex-wrap:wrap}
 footer a:hover{color:#fff}
 
 @media(max-width:960px){
+ .who{grid-template-columns:1fr;gap:28px}
  .wrap{width:calc(100% - 40px)}
  .hero .cols,.prod .head,.sec .cols{grid-template-columns:1fr;gap:36px}
  .start{grid-template-columns:1fr 1fr}
@@ -544,7 +647,7 @@ footer a:hover{color:#fff}
     <div>
      <div class="name">Zig Electron <span class="badge pro">Protótipo funcional</span></div>
      <h2>Quadro elétrico modificado, projeto desatualizado: o Zig Electron confere e atualiza</h2>
-     <p class="problem">Na maioria das empresas, o projeto do quadro elétrico não bate com o que está instalado. Alguém trocou um disjuntor, ligou uma bomba nova, e o unifilar ficou para trás. Com o Zig Electron, o eletricista fotografa o quadro, faz a termografia com a câmera Fluke iSee e mede as correntes. Agentes de IA conferem tudo com o projeto original, apontam o que mudou, emitem o relatório técnico e as não conformidades pelas normas ABNT e atualizam o projeto. Se o quadro não tem projeto, o agente cria um.</p>
+     <p class="problem">Na maioria das empresas, o projeto do quadro elétrico não bate com o que está instalado. Alguém trocou um disjuntor, ligou uma bomba nova, e o unifilar ficou para trás. Com o Zig Electron, o eletricista fotografa o quadro, faz a termografia com a câmera Fluke iSee e mede as correntes. A inspeção comprova se o quadro está aderente ao projeto. Quando não está, os agentes de IA apontam o que mudou, emitem o relatório técnico e as não conformidades pelas normas ABNT e atualizam o projeto. Se o projeto foi perdido, o agente cria um novo.</p>
      <div class="cta"><a class="btn" href="#contato" data-demo="Zig Electron">Agendar demonstração</a></div>
     </div>
     <div class="gain">
@@ -552,9 +655,9 @@ footer a:hover{color:#fff}
      <ul>
       <li>Foto do quadro conferida com o projeto original, componente por componente</li>
       <li>Termografia com a câmera Fluke iSee e correntes medidas, com o balanceamento das fases conferido</li>
-      <li>Disjuntor trocado, carga nova e item faltando apontados no modelo 3D do quadro</li>
+      <li>Quadro fora do projeto apontado na hora: circuito novo, circuito removido, disjuntor trocado, proteção faltando e fases desbalanceadas</li>
       <li>Relatório técnico e relatórios de não conformidade pelas normas ABNT, prontos para o engenheiro</li>
-      <li>Projeto executado pelos agentes de IA: atualizado, ou criado do zero quando não existe</li>
+      <li>Projeto refeito pelos agentes de IA no software, com unifilar, vista frontal e prancha, ou criado do zero quando foi perdido</li>
      </ul>
     </div>
    </div>
@@ -564,16 +667,40 @@ footer a:hover{color:#fff}
      <div class="elx-side"><p class="k">Passo 1 de 7 · QD-03, casa de bombas</p><h3>A foto bate com o projeto?</h3><p class="d"></p><ol></ol></div>
     </div>
     <ol class="elx-steps">
-     <li class="on"><button type="button"><span>1</span>Foto e projeto</button><i></i></li>
-     <li><button type="button"><span>2</span>Termografia e correntes</button><i></i></li>
-     <li><button type="button"><span>3</span>O que mudou</button><i></i></li>
-     <li><button type="button"><span>4</span>Unifilar</button><i></i></li>
-     <li><button type="button"><span>5</span>Relatório técnico</button><i></i></li>
-     <li><button type="button"><span>6</span>Não conformidades</button><i></i></li>
-     <li><button type="button"><span>7</span>Projeto R01</button><i></i></li>
+     <li class="on"><button type="button"><span>1</span>Projeto × campo</button><i></i></li>
+     <li><button type="button"><span>2</span>Termografia</button><i></i></li>
+     <li><button type="button"><span>3</span>Balanceamento</button><i></i></li>
+     <li><button type="button"><span>4</span>Relatório técnico</button><i></i></li>
+     <li><button type="button"><span>5</span>Não conformidades</button><i></i></li>
+     <li><button type="button"><span>6</span>Revisão do projeto</button><i></i></li>
+     <li><button type="button"><span>7</span>Projeto no CAD</button><i></i></li>
     </ol>
-    <figcaption>Inspeção de um quadro em sete passos, do campo ao projeto atualizado. Clique num passo para rever. Dados de demonstração; modelo 3D ilustrativo.</figcaption>
+    <figcaption>Inspeção de um quadro em sete passos, do campo ao projeto atualizado. Clique num passo para rever. Dados de demonstração.</figcaption>
    </figure>
+   <div class="who">
+    <div>
+     <h3>O que os agentes fazem e o que fica com a sua equipe</h3>
+     <table>
+      <tr><th>Etapa</th><th>Agentes de IA</th><th>Sua equipe</th></tr>
+      <tr><td>Inspeção</td><td>Guiam o eletricista pelo celular e conferem se a foto, o termograma e as correntes estão completos</td><td>Eletricista com celular, câmera Fluke iSee e alicate</td></tr>
+      <tr><td>Aderência ao projeto</td><td>Comparam o quadro com o projeto item por item: circuito novo, circuito removido, disjuntor trocado, proteção faltando</td><td>Nada a fazer</td></tr>
+      <tr><td>Termografia e cargas</td><td>Medem a diferença de temperatura entre fases, classificam a gravidade e simulam o balanceamento</td><td>Nada a fazer</td></tr>
+      <tr><td>Relatórios</td><td>Redigem o relatório técnico e as não conformidades pelas normas ABNT, com prazo e responsável</td><td>Gestor recebe as críticas na hora</td></tr>
+      <tr><td>Projeto</td><td>Refazem o unifilar, a vista frontal e a prancha em DWG, compatível com AutoCAD® e Autodesk® Revit®</td><td>Engenheiro responsável revisa e assina</td></tr>
+     </table>
+     <p>Nenhum documento sai assinado pelo agente. Cada alteração no projeto traz ao lado a evidência de campo: foto, termograma, corrente medida, horário e local.</p>
+    </div>
+    <div class="easy">
+     <h3>Por que é simples começar</h3>
+     <ul>
+      <li>Nada é instalado no quadro: a inspeção usa o celular e a câmera Fluke iSee</li>
+      <li>O projeto sai em DWG, no formato que a sua equipe já usa</li>
+      <li>Funciona também nos quadros que perderam o projeto</li>
+      <li>Comece com um quadro seu na demonstração</li>
+     </ul>
+     <a class="btn" href="#contato" data-demo="Zig Electron">Agendar demonstração</a>
+    </div>
+   </div>
    <figure class="shot ilus">
     <div class="ilus-sc">
     <svg viewBox="0 0 1160 460" role="img" aria-label="Eletricista grava em vídeo um quadro elétrico com a câmera térmica no celular; o agente de IA audita o vídeo e a termografia em tempo real">
@@ -819,6 +946,7 @@ footer a:hover{color:#fff}
   <span class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="4" fill="#d0f85a"/><path d="M9 9h16v4.2L15.6 21H25v4H9v-4.2L18.4 13H9z" fill="#102b30"/></svg><i><b>ZIG</b><span>MOBILE</span></i></span>
   <nav aria-label="Rodapé"><a href="#zig-clean">Zig Clean</a><a href="#zig-electron">Zig Electron</a><a href="#vap">VAP</a><a href="#zig-actives">Zig Actives</a><a href="mailto:contato@zigmobile.com.br">contato@zigmobile.com.br</a></nav>
   <span>© 2026 Zig Mobile</span>
+  <p class="tm">AutoCAD e Revit são marcas registradas da Autodesk, Inc. Fluke e iSee são marcas da Fluke Corporation. A Zig Mobile não é afiliada a essas empresas.</p>
  </div>
 </footer>
 
@@ -873,6 +1001,6 @@ $('#lead').addEventListener('submit',async e=>{
  }finally{btn.disabled=false;btn.textContent='Enviar'}
 });
 </script>
-<script src="demos.js?v=3" defer></script>
+<script src="demos.js?v=9" defer></script>
 </body>
 </html>
