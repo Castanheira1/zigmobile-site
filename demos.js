@@ -34,7 +34,7 @@ function BARS(w,h,t0,mini){
  let s=`<svg viewBox="0 0 ${w} ${h}" font-family="Segoe UI,system-ui,sans-serif" font-size="${mini?10:12.5}">`;
  if(!mini)for(let v=0;v<=400;v+=100){const y=base-sc(v);s+=`<path d="M48 ${y}H${w-12}" stroke="#e6e9ed"/><text x="40" y="${y+4}" text-anchor="end" fill="#8a95a3">${v}</text>`}
  ph.forEach((p,i)=>{const x=(mini?30:80)+i*gap;
-  s+=`<rect class="f bar" data-t="${t0+i*200}" x="${x}" y="${base-sc(p[1])}" width="${bw}" height="${sc(p[1])}" fill="${p[0]=='C'?'#c0392b':'#13243a'}"/>`;
+  s+=`<rect class="f bar" data-t="${t0+i*200}" x="${x}" y="${base-sc(p[1])}" width="${bw}" height="${sc(p[1])}" fill="${p[0]=='C'?'#c0392b':'#102b30'}"/>`;
   s+=`<text class="f" data-t="${t0+600+i*200}" x="${x+bw/2}" y="${base-sc(p[1])-6}" text-anchor="middle" fill="#1f2a37" font-weight="600">${p[1]}</text>`;
   if(!mini){s+=`<rect class="f bar" data-t="${t0+3000+i*200}" x="${x+bw+6}" y="${base-sc(p[2])}" width="${bw}" height="${sc(p[2])}" fill="#9dbbe0"/><text class="f" data-t="${t0+3600+i*200}" x="${x+bw*1.5+6}" y="${base-sc(p[2])-6}" text-anchor="middle" fill="#1f4f86">${p[2]}</text>`}
   s+=`<text x="${x+(mini?bw/2:bw+3)}" y="${base+(mini?14:22)}" text-anchor="middle" fill="#1f2a37" font-weight="600">${mini?p[0]:'Fase '+p[0]}</text>`});
@@ -80,7 +80,7 @@ const SC=[
  h:()=>PH(36,40,'09:58',`<h4>Documentação no local</h4><img class="f" data-t="150" src="${M}electron-foto.jpg" alt="" style="height:170px;object-fit:cover;object-position:14% 62%">`+msg(700,'há diagrama unifilar no bolso da porta?')+msg(1800,'Não. O bolso está vazio.',1))+
   ab(300,30,636,0,2000,`<table><tr><th>Verificação</th><th>Resultado</th><th>Situação</th></tr><tr class="f" data-t="2200"><td>Unifilar afixado no quadro</td><td>bolso da porta vazio</td><td>${sl('cr','Não há')}</td></tr><tr class="f" data-t="2700"><td>Projeto no cadastro do cliente</td><td>R00, de 2019</td><td>${sl('ok','Existe')}</td></tr><tr class="f" data-t="3200"><td>Projeto confere com o campo</td><td>3 divergências e 1 carga nova</td><td>${sl('wa','Desatualizado')}</td></tr></table>`,'pn')+
   ab(300,214,636,0,3600,`<svg viewBox="0 0 820 410" font-family="Segoe UI,system-ui,sans-serif" font-size="17">
-  <rect x="270" y="26" width="280" height="56" fill="#13243a"/><text x="410" y="60" text-anchor="middle" fill="#fff" font-weight="600">Existe projeto do quadro?</text>
+  <rect x="270" y="26" width="280" height="56" fill="#102b30"/><text x="410" y="60" text-anchor="middle" fill="#fff" font-weight="600">Existe projeto do quadro?</text>
   <path class="f dr" pathLength="1" data-t="3900" d="M410 82V124H170V170" stroke="#b8c1cc" stroke-width="2.5" fill="none"/>
   <path class="f dr" pathLength="1" data-t="4300" d="M410 124H650V170" stroke="#2f7de1" stroke-width="3" fill="none"/>
   <text class="f" data-t="4000" x="250" y="114" fill="#5d6876">Não</text><text class="f" data-t="4400" x="556" y="114" fill="#1f4f86" font-weight="600">Sim</text>
@@ -131,7 +131,7 @@ function show(n){
  /* linhas das etiquetas */
  let svg='';cv.querySelectorAll('.tg[data-p]').forEach(t=>{const[x,y]=t.dataset.p.split(',').map(Number),L=t.offsetLeft,T=t.offsetTop,w=t.offsetWidth,h=t.offsetHeight;
   const ax=L>x?L:L+w,ay=T+h/2>y+60?T:T+h<y-60?T+h:T+h/2;const at=+t.dataset.t;
-  svg+=`<path class="f dr" pathLength="1" data-t="${at}" d="M${x} ${y}L${ax} ${ay}" stroke="#13243a" stroke-width="1.3" fill="none"/><circle class="f ring" data-t="${at-200}" cx="${x}" cy="${y}" r="9" fill="none" stroke="#13243a" stroke-width="2"/><circle class="f" data-t="${at-200}" cx="${x}" cy="${y}" r="3.5" fill="#13243a"/>`});
+  svg+=`<path class="f dr" pathLength="1" data-t="${at}" d="M${x} ${y}L${ax} ${ay}" stroke="#102b30" stroke-width="1.3" fill="none"/><circle class="f ring" data-t="${at-200}" cx="${x}" cy="${y}" r="9" fill="none" stroke="#102b30" stroke-width="2"/><circle class="f" data-t="${at-200}" cx="${x}" cy="${y}" r="3.5" fill="#102b30"/>`});
  if(svg)cv.insertAdjacentHTML('beforeend',`<svg class="ov" viewBox="0 0 960 600">${svg}</svg>`);
  cv.querySelectorAll('[data-t]').forEach(e=>later(+e.dataset.t,()=>e.classList.add('in')));
  side.querySelectorAll('ol li').forEach(e=>later(+e.dataset.t,()=>e.classList.add('in')));
@@ -189,7 +189,7 @@ else new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();l
 const F=document.getElementById('feed');
 if(F){
 const ol=F.querySelector('ol'),M='midia/';
-const VAP='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#eef1f4"/><path d="M0 20H64M0 44H64M22 0V64M46 0V64" stroke="#fff" stroke-width="5"/><path d="M12 52C20 44 18 34 30 32S44 22 52 12" fill="none" stroke="#2b5c95" stroke-width="3"/><circle cx="12" cy="52" r="4" fill="#13243a"/><circle cx="52" cy="12" r="4" fill="#13243a"/></svg>');
+const VAP='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#eef1f4"/><path d="M0 20H64M0 44H64M22 0V64M46 0V64" stroke="#fff" stroke-width="5"/><path d="M12 52C20 44 18 34 30 32S44 22 52 12" fill="none" stroke="#2b5c95" stroke-width="3"/><circle cx="12" cy="52" r="4" fill="#102b30"/><circle cx="52" cy="12" r="4" fill="#102b30"/></svg>');
 const EV=[
  ['#zig-clean',M+'clean-parcial.jpg','Zig Clean','Open Space, Apoio 3','A IA rejeitou a limpeza: papéis no chão e lixeira cheia','cr','Refazer'],
  ['#zig-actives',M+'actives-passo3-p.jpg','Zig Actives','Sala de reunião 2','Capacitor do compressor enfraquecendo. Troca agendada antes da quebra','wa','Antes da quebra'],

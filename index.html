@@ -12,13 +12,13 @@
 <meta property="og:url" content="https://zigmobile.com.br/">
 <meta property="og:title" content="Zig Mobile — Veja o que acontece na sua operação">
 <meta property="og:description" content="Limpeza comprovada, projeto de quadros elétricos atualizado com IA, carona entre colaboradores e ar-condicionado pela internet.">
-<meta name="theme-color" content="#13243a">
+<meta name="theme-color" content="#102b30">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Zig Mobile","url":"https://zigmobile.com.br/","email":"contato@zigmobile.com.br"}</script>
 <style>
-:root{--ink:#1a2430;--text:#344150;--muted:#5d6876;--navy:#13243a;--navy2:#1f3a5f;--blue:#2b5c95;--line:#d6dbe1;--paper:#f5f6f8;
+:root{--ink:#172427;--text:#33454a;--muted:#5b6b6f;--navy:#102b30;--navy2:#1b3c42;--blue:#1d6b6e;--line:#d5dedd;--paper:#f2f6f5;--lime:#d0f85a;--lime2:#c2ee44;
 --sans:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -33,23 +33,32 @@ h1,h2,h3,p,ul,figure{margin:0}
 
 /* Cabeçalho */
 .top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:36px;height:62px}
-.brand{display:inline-flex;align-items:baseline;gap:7px;font-size:18px;letter-spacing:2px;color:var(--navy);white-space:nowrap}
-.brand b{font-weight:600}.brand span{font-weight:400;color:var(--muted)}
+.top .wrap{display:flex;align-items:center;gap:36px;height:66px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--navy);white-space:nowrap}
+.brand svg{width:34px;height:34px;flex:none}
+.brand i{display:flex;flex-direction:column;font-style:normal;line-height:1}
+.brand b{font-size:21px;font-weight:700;letter-spacing:-.5px}
+.brand span{font-size:10px;font-weight:600;letter-spacing:3.2px;margin-top:3px;color:var(--navy)}
 .nav{display:flex;gap:26px;font-size:15px;color:#3b4757;margin-right:auto}
 .nav a{padding:19px 0;border-bottom:2px solid transparent}
 .nav a:hover{color:var(--navy);border-color:var(--navy)}
-.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--navy);color:#fff;border:1px solid var(--navy);padding:11px 20px;border-radius:2px;font-weight:500;font-size:15px;line-height:1.3;white-space:nowrap}
-.btn:hover{background:var(--navy2)}
-.btn.line{background:#fff;color:var(--navy);border-color:#aab4c0}
+.btn{font-weight:600!important;display:inline-flex;align-items:center;justify-content:center;background:var(--lime);color:var(--navy);border:1px solid var(--lime);padding:11px 20px;border-radius:2px;font-weight:500;font-size:15px;line-height:1.3;white-space:nowrap}
+.btn:hover{background:var(--lime2);border-color:var(--lime2)}
+.btn.line{background:#fff;color:var(--navy);border-color:#9fb0b1}
 .btn.line:hover{border-color:var(--navy)}
 .top .btn{padding:8px 16px;font-size:14px}
 
 /* Abertura */
-.hero{padding:72px 0 64px;border-bottom:1px solid var(--line)}
+.hero{padding:72px 0 72px;background:var(--navy);color:#fff}
+.hero h1{color:#fff}
+.hero .kick{color:var(--lime)!important}
+.hero .trust{color:#93abab!important}
+.hero .btn.line{background:transparent;color:#fff;border-color:#55777a}
+.hero .btn.line:hover{border-color:#fff}
+.hero .feed{border-color:#244a50}
 .hero .cols{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
 h1{font-size:clamp(34px,4.2vw,54px);line-height:1.08;font-weight:600;letter-spacing:-1.2px;color:var(--navy)}
-.hero p{font-size:18px;color:var(--text);margin-top:22px;max-width:560px}
+.hero p{font-size:18px;color:#c4d3d3;margin-top:22px;max-width:560px}
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
 .kick{font-size:15px!important;color:var(--blue)!important;font-weight:500;margin:0 0 14px!important}
 .trust{font-size:14px!important;color:var(--muted)!important;margin-top:18px!important}
@@ -117,7 +126,7 @@ h1{font-size:clamp(34px,4.2vw,54px);line-height:1.08;font-weight:600;letter-spac
 .prod .cta small{color:var(--muted);font-size:13px}
 figure.shot{margin-top:40px;border:1px solid var(--line);background:#fff}
 figure.shot img,figure.shot video{display:block;width:100%;height:auto}
-figure.shot video{background:#13243a}
+figure.shot video{background:#102b30}
 figure.ilus svg{display:block;width:100%;height:auto}
 figure.duo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center}
 figure.duo img{border-right:1px solid var(--line);background:#f5f6f8}
@@ -166,13 +175,13 @@ figure.elx{max-width:1180px;margin-left:auto;margin-right:auto}
 .elx-cv .sl.wa{color:#6a5414;background:#faf7ee;border-color:#dccfa6}
 .elx-cv .sl.in{color:#1f4f86;background:#f0f5fb;border-color:#b9cde6}
 .elx-cv .hd{display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid #d6dbe1;background:#f5f6f8;color:#5d6876;font-size:12.5px}
-.elx-cv .hd b{color:#13243a;font-size:13px}
+.elx-cv .hd b{color:#102b30;font-size:13px}
 .elx-cv .hd span{margin-left:auto}
-.elx-cv .hd i{display:inline-block;width:10px;height:10px;background:#13243a}
+.elx-cv .hd i{display:inline-block;width:10px;height:10px;background:#102b30}
 .elx-cv .hd i.k2{background:#9dbbe0}
 .elx-cv svg{display:block;width:100%}
 .elx-cv .tg{background:#fff;border:1px solid #c9d0d8;padding:6px 10px;font-size:12.5px;line-height:1.35;white-space:nowrap;color:#5d6876;z-index:2}
-.elx-cv .tg b{display:block;color:#13243a;font-size:13px}
+.elx-cv .tg b{display:block;color:#102b30;font-size:13px}
 .elx-cv .tg .sl{display:table;margin-top:4px}
 .elx-cv svg.ov{position:absolute;left:0;top:0;width:960px;height:600px;pointer-events:none;z-index:1}
 .elx-cv .dr{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s ease,opacity .2s}
@@ -181,15 +190,15 @@ figure.elx{max-width:1180px;margin-left:auto;margin-right:auto}
 .elx-cv .bar{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:opacity .3s,transform 1s cubic-bezier(.2,.7,.2,1)}
 .elx-cv .ph{width:236px;height:470px;background:#111a24;border-radius:30px;padding:11px 10px}
 .elx-cv .ph .sc{height:100%;background:#fff;border-radius:20px;overflow:hidden}
-.elx-cv .ph .sb{height:28px;background:#13243a;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:space-between;padding:0 14px}
+.elx-cv .ph .sb{height:28px;background:#102b30;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:space-between;padding:0 14px}
 .elx-cv .ph .ap{padding:10px 11px;font-size:12px;line-height:1.35}
-.elx-cv .ph h4{font-size:13px;font-weight:600;color:#13243a;margin:0 0 7px}
+.elx-cv .ph h4{font-size:13px;font-weight:600;color:#102b30;margin:0 0 7px}
 .elx-cv .ph img{display:block;width:100%;border:1px solid #d6dbe1}
 .elx-cv .ph td{padding:4px 8px;font-size:12px}
 .elx-cv .msg{border:1px solid #d6dbe1;background:#f7f8fa;padding:6px 8px;margin-top:7px}
-.elx-cv .msg b{color:#13243a}
+.elx-cv .msg b{color:#102b30}
 .elx-cv .msg.me{background:#e9f1fb;border-color:#c5d7ee;margin-left:22px}
-.elx-cv .bt{margin-top:10px;background:#13243a;color:#fff;text-align:center;padding:8px;font-weight:600}
+.elx-cv .bt{margin-top:10px;background:#102b30;color:#fff;text-align:center;padding:8px;font-weight:600}
 .elx-cv div.nt2.f{transform:translateY(-30px);border:1px solid #d6dbe1;background:#f7f8fa;padding:8px 9px}
 .elx-cv div.nt2.f.in{transform:none}
 .elx-cv .nt2 small{display:block;color:#5d6876;font-size:11px}
@@ -214,11 +223,11 @@ figure.elx{max-width:1180px;margin-left:auto;margin-right:auto}
 @keyframes elscan{0%{top:0;opacity:1}90%{opacity:1}100%{top:100%;opacity:0}}
 .elx-cv .sh{width:452px;height:560px;background:#fff;border:1px solid #d6dbe1}
 .elx-cv .doc{padding:18px 24px;font-size:11.5px;line-height:1.45}
-.elx-cv .doc .dh{display:flex;justify-content:space-between;border-bottom:2px solid #13243a;padding-bottom:8px;margin-bottom:10px}
+.elx-cv .doc .dh{display:flex;justify-content:space-between;border-bottom:2px solid #102b30;padding-bottom:8px;margin-bottom:10px}
 .elx-cv .doc .dh small{display:block;font-size:11px;color:#5d6876}
 .elx-cv .doc .dh b{font-size:16px;font-weight:600}
 .elx-cv .doc .dh .r{text-align:right;font-size:11px;color:#5d6876}
-.elx-cv .doc b{color:#13243a}
+.elx-cv .doc b{color:#102b30}
 .elx-cv .doc p{margin:2px 0 9px}
 .elx-cv .doc table{margin:5px 0 9px;font-size:11.5px;border:1px solid #d6dbe1}
 .elx-cv .doc td,.elx-cv .doc th{padding:5px 8px}
@@ -226,9 +235,9 @@ figure.elx{max-width:1180px;margin-left:auto;margin-right:auto}
 .elx-cv .doc .sg span{border-top:1px solid #1f2a37;padding-top:4px}
 .elx-cv .nt{padding:10px 12px;font-size:12.5px;color:#5d6876}
 .elx-cv .nr{padding:10px 12px}
-.elx-cv .nr>b{display:block;color:#13243a;margin-bottom:6px}
+.elx-cv .nr>b{display:block;color:#102b30;margin-bottom:6px}
 .elx-cv .nr p{margin:0;padding:7px 0;border-top:1px solid #e6e9ed;font-size:12px;color:#5d6876}
-.elx-cv .nr p b{display:block;color:#13243a}
+.elx-cv .nr p b{display:block;color:#102b30}
 .elx-cv .rnc .ev{display:grid;grid-template-columns:200px 1fr;gap:0 18px;padding:12px 14px}
 .elx-cv .rnc dl{grid-column:2;grid-row:1/3;margin:0}
 .elx-cv .rnc dt{font-size:12px;color:#5d6876;margin-top:6px}
@@ -239,7 +248,7 @@ figure.elx{max-width:1180px;margin-left:auto;margin-right:auto}
 .elx-cv .th2 span{position:absolute;right:6px;top:6px;background:rgba(11,22,38,.85);color:#fff;font-size:11px;font-weight:600;padding:2px 6px}
 .elx-cv .xf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .elx-cv .cap{font-size:13px;color:#5d6876}
-.elx-cv .cap b{color:#13243a}
+.elx-cv .cap b{color:#102b30}
 .elx-cv .cu{transition:left 1.4s cubic-bezier(.4,.1,.2,1),top 1.4s cubic-bezier(.4,.1,.2,1);z-index:3}
 .elx-cv .cu span{position:absolute;left:18px;top:18px;background:#2f7de1;color:#fff;font-size:11.5px;padding:2px 7px;white-space:nowrap;font-weight:600}
 .elx-cv .stt .sl,.elx-cv .stt.in .s0{display:none}
@@ -361,10 +370,10 @@ textarea{min-height:96px;resize:vertical}
 .direct{margin-top:22px;font-size:15px;color:var(--muted)}
 .direct a{color:var(--blue)}
 
-footer{background:var(--navy);color:#b9c6d6;font-size:14px;padding:28px 0}
+footer{background:var(--navy);color:#b6c8c8;font-size:14px;padding:28px 0}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 footer .brand{color:#fff;font-size:16px}
-footer .brand span{color:#9fb6d3}
+footer .brand span{color:#fff}
 footer nav{display:flex;gap:22px;flex-wrap:wrap}
 footer a:hover{color:#fff}
 
@@ -416,7 +425,7 @@ footer a:hover{color:#fff}
 
 <header class="top">
  <div class="wrap">
-  <a class="brand" href="#" aria-label="Zig Mobile, início"><b>ZIG</b> <span>MOBILE</span></a>
+  <a class="brand" href="#" aria-label="Zig Mobile, início"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="4" fill="#d0f85a"/><path d="M9 9h16v4.2L15.6 21H25v4H9v-4.2L18.4 13H9z" fill="#102b30"/></svg><i><b>ZIG</b><span>MOBILE</span></i></a>
   <nav class="nav" aria-label="Principal">
    <a href="#zig-clean">Limpeza</a>
    <a href="#zig-electron">Inspeção elétrica</a>
@@ -510,7 +519,7 @@ footer a:hover{color:#fff}
        <path d="M24 116C18 150 18 196 30 226L32 290H134L136 230C150 202 154 168 146 138C143 124 132 118 122 124C120 108 106 102 96 110C92 96 78 94 70 104C66 98 60 98 56 104" fill="#e5bfa2" stroke="#b98d72" stroke-width="1.5"/>
        <path d="M24 146C8 144 0 160 6 172C14 188 30 194 44 186" fill="#e5bfa2" stroke="#b98d72" stroke-width="1.5"/>
        <path d="M32 78h16M33 84h14M62 122c5-4 9-4 13 0M94 120c5-4 9-4 13 0" stroke="#c49a80" stroke-width="1.2" fill="none"/>
-       <rect x="22" y="246" width="124" height="44" fill="#13243a"/>
+       <rect x="22" y="246" width="124" height="44" fill="#102b30"/>
       </g></g></svg>
      </div>
      <div class="cl-side">
@@ -628,14 +637,14 @@ footer a:hover{color:#fff}
      <text x="514" y="88" font-size="11" fill="#fff">REC 00:32</text>
      <rect x="494" y="222" width="242" height="24" fill="#0b1626" opacity=".75"/>
      <text x="615" y="238" font-size="11" text-anchor="middle" fill="#fff">A 46,9 °C · B 48,9 °C · C 82,7 °C</text>
-     <text x="480" y="292" font-size="14" font-weight="600" fill="#13243a">Vídeo e termografia de cada quadro</text>
+     <text x="480" y="292" font-size="14" font-weight="600" fill="#102b30">Vídeo e termografia de cada quadro</text>
      <text x="480" y="312" font-size="13" fill="#5d6876">Câmera térmica Fluke iSee acoplada ao celular</text>
      <!-- envio -->
      <path d="M756 163H790" stroke="#2b5c95" stroke-width="2" stroke-dasharray="5 4"/>
      <path d="M790 157l9 6-9 6z" fill="#2b5c95"/>
      <!-- agente de IA -->
      <rect x="802" y="40" width="330" height="380" fill="#fff" stroke="#d6dbe1"/>
-     <rect x="802" y="40" width="330" height="42" fill="#13243a"/>
+     <rect x="802" y="40" width="330" height="42" fill="#102b30"/>
      <text x="818" y="66" font-size="12" font-weight="600" fill="#fff">Auditoria do agente de IA</text>
      <circle cx="1068" cy="61" r="4" fill="#2fbf71"/>
      <text x="1078" y="65" font-size="11" fill="#9fb6d3">ao vivo</text>
@@ -657,7 +666,7 @@ footer a:hover{color:#fff}
       <rect x="1060" y="259" width="60" height="18" fill="#fbf1f0" stroke="#e5b9b4"/><text x="1090" y="272" fill="#a32d22">Incluir</text>
       <rect x="1060" y="299" width="60" height="18" fill="#faf7ee" stroke="#dccfa6"/><text x="1090" y="312" fill="#6a5414">Pedido</text>
      </g>
-     <text x="818" y="372" font-size="12" font-weight="600" fill="#13243a">Unifilar do QD-03 atualizado · R01</text>
+     <text x="818" y="372" font-size="12" font-weight="600" fill="#102b30">Unifilar do QD-03 atualizado · R01</text>
      <text x="818" y="392" font-size="12" fill="#5d6876">Agente de normas revisando pela NBR 5410</text>
     </svg>
     </div>
@@ -807,7 +816,7 @@ footer a:hover{color:#fff}
 
 <footer>
  <div class="wrap">
-  <span class="brand"><b>ZIG</b> <span>MOBILE</span></span>
+  <span class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="4" fill="#d0f85a"/><path d="M9 9h16v4.2L15.6 21H25v4H9v-4.2L18.4 13H9z" fill="#102b30"/></svg><i><b>ZIG</b><span>MOBILE</span></i></span>
   <nav aria-label="Rodapé"><a href="#zig-clean">Zig Clean</a><a href="#zig-electron">Zig Electron</a><a href="#vap">VAP</a><a href="#zig-actives">Zig Actives</a><a href="mailto:contato@zigmobile.com.br">contato@zigmobile.com.br</a></nav>
   <span>© 2026 Zig Mobile</span>
  </div>
@@ -864,6 +873,6 @@ $('#lead').addEventListener('submit',async e=>{
  }finally{btn.disabled=false;btn.textContent='Enviar'}
 });
 </script>
-<script src="demos.js" defer></script>
+<script src="demos.js?v=3" defer></script>
 </body>
 </html>
