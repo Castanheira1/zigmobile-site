@@ -153,17 +153,25 @@ const mv=(x,y,vis=1)=>{const[X,Y]=P(x,y);hand.style.transform=`translate(${X-88}
 const tap=(x,y)=>{const[X,Y]=P(x,y);rip.style.left=X+'px';rip.style.top=Y+'px';rip.classList.remove('go');void rip.offsetWidth;rip.classList.add('go');hand.classList.add('tap');setTimeout(()=>hand.classList.remove('tap'),220)};
 const go=(n,inst)=>{sc.forEach((s,k)=>{s.classList.toggle('inst',!!inst);s.classList.toggle('on',k===n);s.classList.toggle('out',k<n)});
  stp.forEach((li,k)=>{li.classList.remove('on');if(k===n){void li.offsetWidth;li.classList.add('on')}})};
+const rec=[...C.querySelectorAll('.cl-rec')],cam=C.querySelector('.cl-cam'),ci=[...cam.querySelectorAll('img')],lb=cam.querySelector('.cl-lb'),tmr=cam.querySelector('.cl-tm');
+let iv=0;const tset=n=>tmr.lastChild.textContent='00:0'+n;
+const open=k=>{ci.forEach((im,j)=>{im.classList.remove('on');if(j===k){void im.offsetWidth;im.classList.add('on')}});lb.textContent=(k?'Depois':'Antes')+' · Open Space';let n=0;tset(0);clearInterval(iv);iv=setInterval(()=>tset(++n),1000);cam.classList.add('on')};
+const close=k=>{clearInterval(iv);cam.classList.remove('on');rec[k].classList.add('off')};
+const fit=()=>{const st=C.querySelector('.cl-stage'),w=C.querySelector('.cl-wrap').clientWidth-32;st.style.setProperty('--k',Math.max(.55,Math.min(1,(innerHeight-190)/700,w/344)).toFixed(3))};
+fit();addEventListener('resize',fit);
 function loop(){
- tm.forEach(clearTimeout);tm=[];
- nav.classList.remove('off');go(0,1);mv(470,900,0);
+ tm.forEach(clearTimeout);tm=[];clearInterval(iv);cam.classList.remove('on');
+ nav.classList.remove('off');rec.forEach(r=>r.classList.remove('off'));go(0,1);mv(470,900,0);
  at(500,()=>mv(315,624));at(1600,()=>tap(315,624));at(2000,()=>go(1));
  at(2900,()=>mv(195,330));at(4000,()=>tap(195,330));at(4400,()=>go(2));
- at(5300,()=>mv(110,480));at(6400,()=>tap(110,480));
- at(7200,()=>mv(280,480));at(8300,()=>tap(280,480));
- at(8900,()=>nav.classList.add('off'));at(9500,()=>mv(470,900,0));
- at(12500,loop);
+ at(5200,()=>mv(110,497));at(6200,()=>tap(110,497));at(6400,()=>open(0));
+ at(6900,()=>mv(195,720));at(8900,()=>tap(195,720));at(9100,()=>close(0));
+ at(9700,()=>mv(280,497));at(10700,()=>tap(280,497));at(10900,()=>open(1));
+ at(11400,()=>mv(195,720));at(13400,()=>tap(195,720));at(13600,()=>close(1));
+ at(14200,()=>nav.classList.add('off'));at(14800,()=>mv(470,900,0));
+ at(17800,loop);
 }
-if(RM){go(2,1);nav.classList.add('off');hand.style.display='none'}
+if(RM){go(2,1);nav.classList.add('off');rec.forEach(r=>r.classList.add('off'));hand.style.display='none'}
 else new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();loop()}},{threshold:.3}).observe(C);
 }
 })();
