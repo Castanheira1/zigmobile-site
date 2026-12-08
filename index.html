@@ -102,6 +102,14 @@ figure.shot{margin-top:40px;border:1px solid var(--line);background:#fff}
 figure.shot img,figure.shot video{display:block;width:100%;height:auto}
 figure.shot video{background:#13243a}
 figure.ilus svg{display:block;width:100%;height:auto}
+figure.duo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center}
+figure.duo img{border-right:1px solid var(--line);background:#f5f6f8}
+figure.duo .spec{padding:28px 32px}
+figure.duo .spec h3{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--muted)}
+figure.duo .spec .table{margin-top:12px;font-size:15px}
+figure.duo .spec .table tbody tr{cursor:default}
+figure.duo .spec .table tbody tr:hover td{background:none}
+figure.duo figcaption{grid-column:1/-1}
 figure.shot figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line)}
 
 /* Como começar e contato */
@@ -158,6 +166,9 @@ footer a:hover{color:#fff}
  .start div:nth-child(n+3){margin-top:0}
  .form{grid-template-columns:1fr}
  .ilus-sc{overflow-x:auto}
+ figure.duo{grid-template-columns:1fr}
+ figure.duo img{border-right:0;border-bottom:1px solid var(--line)}
+ figure.duo .spec{padding:20px 16px}
  figure.ilus svg{min-width:760px}
 }
 </style>
@@ -210,7 +221,7 @@ footer a:hover{color:#fff}
      <tr data-href="#zig-clean"><td>Comprovar que a limpeza foi feita em cada sala, no horário combinado</td><td class="p">Zig Clean</td><td class="hide-sm"><span class="badge op">Em operação</span></td><td class="go hide-sm"><a href="#zig-clean">Ver como funciona →</a></td></tr>
      <tr data-href="#zig-electron"><td>Inspecionar quadros elétricos com vídeo e termografia, auditados por IA, sem voltar a campo</td><td class="p">Zig Electron</td><td class="hide-sm"><span class="badge pro">Protótipo</span></td><td class="go hide-sm"><a href="#zig-electron">Ver como funciona →</a></td></tr>
      <tr data-href="#vap"><td>Organizar caronas entre funcionários, com segurança</td><td class="p">VAP</td><td class="hide-sm"><span class="badge op">Em operação</span></td><td class="go hide-sm"><a href="#vap">Ver como funciona →</a></td></tr>
-     <tr data-href="#zig-actives"><td>Saber que um ar-condicionado vai dar problema antes de ele parar</td><td class="p">Zig Actives</td><td class="hide-sm"><span class="badge dev">Em desenvolvimento</span></td><td class="go hide-sm"><a href="#zig-actives">Ver como funciona →</a></td></tr>
+     <tr data-href="#zig-actives"><td>Comandar o ar-condicionado pela internet e saber que ele vai dar problema antes de parar</td><td class="p">Zig Actives</td><td class="hide-sm"><span class="badge op">Em operação</span></td><td class="go hide-sm"><a href="#zig-actives">Ver como funciona →</a></td></tr>
     </tbody>
    </table>
   </div>
@@ -429,30 +440,45 @@ footer a:hover{color:#fff}
   <div class="wrap">
    <div class="head">
     <div>
-     <div class="name">Zig Actives <span class="badge dev">Em desenvolvimento</span></div>
-     <h2>Ar-condicionado acompanhado antes de quebrar</h2>
-     <p class="problem"><b>O ar-condicionado só recebe atenção quando para.</b> Aí já tem sala quente, reclamação e conserto caro. O Zig Actives acompanha o funcionamento de cada aparelho e avisa quando algo sai do normal.</p>
-     <div class="cta"><a class="btn" href="#contato" data-demo="Zig Actives">Quero participar do piloto</a><small>Projetos piloto sob consulta.</small></div>
+     <div class="name">Zig Actives <span class="badge op">Em operação</span></div>
+     <h2>Automação do ar-condicionado pela internet, em aparelhos novos e antigos</h2>
+     <p class="problem"><b>O ar-condicionado só recebe atenção quando para.</b> Aí já tem sala quente, reclamação e conserto caro. Com o Zig Actives, é só conectar: o aparelho que você já tem, novo ou antigo, passa a ser comandado e acompanhado pela internet, e a manutenção recebe o aviso antes da quebra. Já em uso na Vale.</p>
+     <div class="cta"><a class="btn" href="#contato" data-demo="Zig Actives">Agendar demonstração</a></div>
     </div>
     <div class="gain">
      <h3>O que a sua empresa ganha</h3>
      <ul>
-      <li><b>Manutenção antes da quebra,</b> não depois</li>
-      <li><b>Liga e desliga à distância</b> os aparelhos do prédio</li>
-      <li><b>Temperatura de cada sala</b> acompanhada</li>
-      <li><b>Todos os aparelhos em uma tela</b></li>
-      <li><b>Funciona mesmo sem internet</b> no prédio</li>
+      <li><b>É só conectar:</b> a placa vai no aparelho que você já tem, novo ou antigo, sem trocar o equipamento</li>
+      <li><b>Liga, desliga e ajusta a temperatura pela internet,</b> pelo infravermelho do próprio aparelho</li>
+      <li><b>Manutenção antes da quebra:</b> alarmes de capacitor, contator, motores e tubo congelando</li>
+      <li><b>Todos os aparelhos em uma tela,</b> com histórico e tendência de cada um</li>
+      <li><b>Continua registrando sem internet</b> e guarda o histórico em cartão de memória</li>
      </ul>
     </div>
    </div>
    <div class="how">
     <h3>Como funciona</h3>
     <div class="steps">
-     <div><span>1</span><p>Um pequeno equipamento é instalado em cada aparelho de ar-condicionado.</p></div>
-     <div><span>2</span><p>Ele acompanha o funcionamento do aparelho o tempo todo.</p></div>
-     <div><span>3</span><p>A manutenção vê tudo em uma tela e recebe o aviso quando algo foge do normal.</p></div>
+     <div><span>1</span><p>Uma placa é conectada na evaporadora e outra na condensadora, sem trocar o aparelho.</p></div>
+     <div><span>2</span><p>As placas medem tensão, corrente e temperatura e comandam o aparelho pelo infravermelho.</p></div>
+     <div><span>3</span><p>A central envia tudo pela internet: a manutenção acompanha, comanda e recebe os alarmes.</p></div>
     </div>
    </div>
+   <figure class="shot duo">
+    <img src="midia/zig-actives-placa.jpg" alt="Placa da evaporadora dentro da caixa, em vista explodida" loading="lazy" width="866" height="1075">
+    <div class="spec">
+     <h3>O que vai em cada aparelho</h3>
+     <table class="table">
+      <thead><tr><th>Placa</th><th>O que faz</th></tr></thead>
+      <tbody>
+       <tr><td class="p">Evaporadora</td><td>Comanda o aparelho pelo infravermelho, mede tensão, corrente e rotação dos motores e a temperatura e umidade do ambiente.</td></tr>
+       <tr><td class="p">Condensadora</td><td>Mede a rede, monofásica ou trifásica, o compressor, o ventilador, o capacitor, o contator e a temperatura do tubo.</td></tr>
+       <tr><td class="p">Central</td><td>Recebe as placas sem fio, grava o histórico em cartão de memória e envia tudo pela internet.</td></tr>
+      </tbody>
+     </table>
+    </div>
+    <figcaption>Placa da evaporadora dentro da caixa, em vista explodida: entradas dos cabos, janelas do infravermelho e sensor de temperatura e umidade. Desenho do projeto 3D.</figcaption>
+   </figure>
    <figure class="shot">
     <video controls muted playsinline preload="none" poster="midia/zig-actives-demo.jpg">
      <source src="midia/zig-actives-demo.mp4" type="video/mp4">
