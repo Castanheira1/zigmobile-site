@@ -130,6 +130,7 @@ figure.duo figcaption{grid-column:1/-1}
 .tl-img{display:block;width:100%;padding:0;border:1px solid var(--line);background:#eef1f4;cursor:zoom-in}
 .tl-img img{aspect-ratio:4/5;object-fit:cover}
 .sq .tl-img img{aspect-ratio:1}
+#tilesClean .tl{grid-template-columns:repeat(3,1fr)}
 .tl span{display:block;margin-top:12px;font-size:13px;font-weight:600;color:var(--blue)}
 .tl b{display:block;color:var(--navy);font-weight:600;margin:2px 0 4px}
 .tl small{display:block;font-size:13px;color:var(--muted);line-height:1.45}
@@ -210,7 +211,7 @@ footer a:hover{color:#fff}
  #demoEl .dm-steps li{border-top:1px solid var(--line);border-right:1px solid var(--line)}
  #demoEl .dm-steps li:nth-child(-n+2){border-top:0}
  #demoEl .dm-steps li:nth-child(2n){border-right:0}
- .tl{grid-template-columns:1fr 1fr}
+ .tl,#tilesClean .tl{grid-template-columns:1fr 1fr}
  .tl li:nth-child(2n){border-right:0}
  .tl li:nth-child(n+3){border-top:1px solid var(--line)}
  figure.duo{grid-template-columns:1fr}
@@ -308,7 +309,6 @@ footer a:hover{color:#fff}
      <li><button type="button" class="tl-img" data-full="midia/clean-passo1.jpg" aria-label="Ampliar: Rota do turno"><img src="midia/clean-passo1-p.jpg" alt="App da equipe: lista de locais da rota com programado, realizado e falta" loading="lazy" width="480" height="600"></button><span>1</span><b>Rota do turno</b><small>A equipe vê os locais do dia, o que já foi feito e o que falta.</small></li>
      <li><button type="button" class="tl-img" data-full="midia/clean-passo2.jpg" aria-label="Ampliar: Escolhe o local"><img src="midia/clean-passo2-p.jpg" alt="App da equipe: ícones das salas do local escolhido e relógio da atividade" loading="lazy" width="480" height="600"></button><span>2</span><b>Escolhe o local</b><small>Cada sala aparece com o seu ícone: salão, auditório, copa, vestiário.</small></li>
      <li><button type="button" class="tl-img" data-full="midia/clean-passo3.jpg" aria-label="Ampliar: Antes e depois em vídeo"><img src="midia/clean-passo3-p.jpg" alt="App da equipe: vídeos do antes e do depois salvos e aviso de tempo abaixo do esperado" loading="lazy" width="480" height="600"></button><span>3</span><b>Antes e depois em vídeo</b><small>O app grava o antes e o depois e avisa quando o tempo ficou abaixo do mínimo da sala.</small></li>
-     <li><button type="button" class="tl-img" data-full="midia/clean-passo4.jpg" aria-label="Ampliar: Painel do líder"><img src="midia/clean-passo4-p.jpg" alt="Painel do líder: indicadores do turno e andamento de cada local da rota" loading="lazy" width="480" height="600"></button><span>4</span><b>Painel do líder</b><small>Limpezas feitas, alertas e o andamento de cada local, ao vivo.</small></li>
     </ol>
     <figcaption>Telas reais do Zig Clean, com nomes de pessoas e locais fictícios. Toque na imagem para ampliar.</figcaption>
    </figure>
