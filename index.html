@@ -63,7 +63,7 @@ h1{font-size:clamp(34px,4.2vw,54px);line-height:1.08;font-weight:600;letter-spac
 .pick h2,.sec h2{font-size:clamp(26px,2.6vw,34px);line-height:1.2;font-weight:600;color:var(--navy);letter-spacing:-.5px}
 .pick .sub{color:var(--muted);margin-top:8px}
 .table{width:100%;border-collapse:collapse;margin-top:28px;font-size:16px}
-.table th{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);text-align:left;padding:10px 14px;border-bottom:2px solid var(--navy)}
+.table th{font-size:12px;font-weight:600;color:var(--navy);text-align:left;padding:10px 14px;border-bottom:2px solid var(--navy)}
 .table td{padding:16px 14px;border-bottom:1px solid var(--line);vertical-align:middle;color:var(--text)}
 .table tbody tr{cursor:pointer}
 .table tbody tr:hover td{background:var(--paper)}
@@ -85,7 +85,7 @@ h1{font-size:clamp(34px,4.2vw,54px);line-height:1.08;font-weight:600;letter-spac
 .prod h2{font-size:clamp(28px,3vw,40px);line-height:1.12;font-weight:600;color:var(--navy);letter-spacing:-.8px;margin:12px 0 18px}
 .prod .problem{font-size:17px;color:var(--text)}
 .prod .problem b{color:var(--ink);font-weight:600}
-.gain h3,.how h3{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);padding-bottom:10px;border-bottom:2px solid var(--navy)}
+.gain h3,.how h3{font-size:12px;font-weight:600;color:var(--navy);padding-bottom:10px;border-bottom:2px solid var(--navy)}
 .gain ul{padding:0}
 .gain li{list-style:none;padding:12px 0 12px 26px;border-bottom:1px solid var(--line);position:relative;color:var(--text)}
 .gain li:before{content:"";position:absolute;left:2px;top:19px;width:12px;height:7px;border-left:2px solid var(--navy);border-bottom:2px solid var(--navy);transform:rotate(-45deg)}
@@ -105,11 +105,30 @@ figure.ilus svg{display:block;width:100%;height:auto}
 figure.duo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center}
 figure.duo img{border-right:1px solid var(--line);background:#f5f6f8}
 figure.duo .spec{padding:28px 32px}
-figure.duo .spec h3{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--muted)}
+figure.duo .spec h3{font-size:12px;font-weight:600;color:var(--navy)}
 figure.duo .spec .table{margin-top:12px;font-size:15px}
 figure.duo .spec .table tbody tr{cursor:default}
 figure.duo .spec .table tbody tr:hover td{background:none}
 figure.duo figcaption{grid-column:1/-1}
+.demo .dm-img{position:relative;aspect-ratio:16/10;background:#e9ebee;overflow:hidden}
+.demo .dm-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+.demo .dm-img img.on{opacity:1}
+.dm-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.dm-steps li{position:relative;border-right:1px solid var(--line)}
+.dm-steps li:last-child{border-right:0}
+.dm-steps button{display:block;width:100%;text-align:left;background:none;border:0;padding:14px 16px 16px;color:inherit;cursor:pointer}
+.dm-steps span{font-size:13px;font-weight:600;color:var(--blue)}
+.dm-steps b{display:block;color:var(--navy);font-weight:600;margin:2px 0 4px}
+.dm-steps small{display:block;font-size:13px;color:var(--muted);line-height:1.45}
+.dm-steps li.on{background:var(--paper)}
+.dm-steps i{position:absolute;left:0;top:-1px;height:2px;width:0;background:var(--navy)}
+.dm-steps li.on i{animation:dmbar 5s linear forwards}
+@keyframes dmbar{to{width:100%}}
+#demoEl .dm-img{aspect-ratio:1600/840;background:#eef1f4}
+#demoEl .dm-steps{grid-template-columns:repeat(7,1fr)}
+#demoEl .dm-steps button{padding:12px 12px 14px}
+#demoEl .dm-steps small{font-size:12.5px}
+#demoEl .dm-steps li.on i{animation-duration:7s}
 figure.shot figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line)}
 
 /* Como começar e contato */
@@ -166,6 +185,13 @@ footer a:hover{color:#fff}
  .start div:nth-child(n+3){margin-top:0}
  .form{grid-template-columns:1fr}
  .ilus-sc{overflow-x:auto}
+ .dm-steps{grid-template-columns:1fr 1fr}
+ .dm-steps li:nth-child(2){border-right:0}
+ .dm-steps li:nth-child(n+3){border-top:1px solid var(--line)}
+ #demoEl .dm-steps{grid-template-columns:1fr 1fr}
+ #demoEl .dm-steps li{border-top:1px solid var(--line);border-right:1px solid var(--line)}
+ #demoEl .dm-steps li:nth-child(-n+2){border-top:0}
+ #demoEl .dm-steps li:nth-child(2n){border-right:0}
  figure.duo{grid-template-columns:1fr}
  figure.duo img{border-right:0;border-bottom:1px solid var(--line)}
  figure.duo .spec{padding:20px 16px}
@@ -218,10 +244,10 @@ footer a:hover{color:#fff}
    <table class="table">
     <thead><tr><th>A sua empresa precisa</th><th>Solução</th><th class="hide-sm">Situação</th><th class="hide-sm"></th></tr></thead>
     <tbody>
-     <tr data-href="#zig-clean"><td>Comprovar que a limpeza foi feita em cada sala, no horário combinado</td><td class="p">Zig Clean</td><td class="hide-sm"><span class="badge op">Em operação</span></td><td class="go hide-sm"><a href="#zig-clean">Ver como funciona →</a></td></tr>
-     <tr data-href="#zig-electron"><td>Inspecionar quadros elétricos com vídeo e termografia, auditados por IA, sem voltar a campo</td><td class="p">Zig Electron</td><td class="hide-sm"><span class="badge pro">Protótipo</span></td><td class="go hide-sm"><a href="#zig-electron">Ver como funciona →</a></td></tr>
-     <tr data-href="#vap"><td>Organizar caronas entre funcionários, com segurança</td><td class="p">VAP</td><td class="hide-sm"><span class="badge op">Em operação</span></td><td class="go hide-sm"><a href="#vap">Ver como funciona →</a></td></tr>
-     <tr data-href="#zig-actives"><td>Comandar o ar-condicionado pela internet e saber que ele vai dar problema antes de parar</td><td class="p">Zig Actives</td><td class="hide-sm"><span class="badge op">Em operação</span></td><td class="go hide-sm"><a href="#zig-actives">Ver como funciona →</a></td></tr>
+     <tr data-href="#zig-clean"><td>Comprovar que a limpeza foi feita em cada sala, no horário combinado</td><td class="p">Zig Clean</td><td class="hide-sm"><span class="badge op">Em operação</span></td><td class="go hide-sm"><a href="#zig-clean">Ver como funciona</a></td></tr>
+     <tr data-href="#zig-electron"><td>Conferir quadros elétricos com o projeto e atualizar o unifilar, com termografia e agentes de IA</td><td class="p">Zig Electron</td><td class="hide-sm"><span class="badge pro">Protótipo</span></td><td class="go hide-sm"><a href="#zig-electron">Ver como funciona</a></td></tr>
+     <tr data-href="#vap"><td>Organizar caronas entre funcionários, com segurança</td><td class="p">VAP</td><td class="hide-sm"><span class="badge op">Em operação</span></td><td class="go hide-sm"><a href="#vap">Ver como funciona</a></td></tr>
+     <tr data-href="#zig-actives"><td>Comandar o ar-condicionado pela internet e saber que ele vai dar problema antes de parar</td><td class="p">Zig Actives</td><td class="hide-sm"><span class="badge op">Em operação</span></td><td class="go hide-sm"><a href="#zig-actives">Ver como funciona</a></td></tr>
     </tbody>
    </table>
   </div>
@@ -234,17 +260,17 @@ footer a:hover{color:#fff}
     <div>
      <div class="name">Zig Clean <span class="badge op">Em operação</span></div>
      <h2>Limpeza comprovada, sala por sala</h2>
-     <p class="problem"><b>Hoje, saber se uma sala foi limpa depende da palavra da equipe.</b> Quando chega uma reclamação, não há como provar o que foi feito. Com o Zig Clean, cada limpeza fica registrada no próprio local, com foto e horário.</p>
+     <p class="problem">Hoje, saber se uma sala foi limpa depende da palavra da equipe. Quando chega uma reclamação, não há como provar o que foi feito. Com o Zig Clean, cada limpeza fica registrada no próprio local, com foto e horário.</p>
      <div class="cta"><a class="btn" href="#contato" data-demo="Zig Clean">Agendar demonstração</a></div>
     </div>
     <div class="gain">
      <h3>O que a sua empresa ganha</h3>
      <ul>
-      <li><b>Prova do serviço</b> para o cliente e para a medição do contrato</li>
-      <li><b>Reclamação resolvida na hora:</b> quem usa a sala pede atendimento pela etiqueta, sem cadastro</li>
-      <li><b>Fiscalização no local,</b> com foto de cada problema e retorno para a equipe</li>
-      <li><b>Relatórios prontos</b> de produtividade, sem planilha</li>
-      <li><b>Funciona sem sinal de celular</b> e envia tudo quando a conexão volta</li>
+      <li>Prova do serviço para o cliente e para a medição do contrato</li>
+      <li>Quem usa a sala pede atendimento pela etiqueta, sem cadastro, e a reclamação é resolvida na hora</li>
+      <li>Fiscalização no local, com foto de cada problema e retorno para a equipe</li>
+      <li>Relatórios prontos de produtividade, sem planilha</li>
+      <li>Funciona sem sinal de celular e envia tudo quando a conexão volta</li>
      </ul>
     </div>
    </div>
@@ -271,21 +297,42 @@ footer a:hover{color:#fff}
    <div class="head">
     <div>
      <div class="name">Zig Electron <span class="badge pro">Protótipo funcional</span></div>
-     <h2>Inspeção elétrica com termografia e IA, resolvida na primeira visita</h2>
-     <p class="problem"><b>Relatório que volta porque faltou uma imagem ou uma medição é nova viagem a campo e prazo perdido.</b> Com o Zig Electron, o eletricista grava um vídeo de cada quadro com a câmera térmica Fluke iSee no celular. Agentes de IA auditam o vídeo e a termografia na hora, pedem o que faltou e, enquanto ele ainda está em campo, já atualizam e revisam o projeto do quadro.</p>
+     <h2>Inspeção do quadro elétrico conferida com o projeto, em uma visita</h2>
+     <p class="problem">Na maioria das empresas, o projeto do quadro elétrico não bate com o que está instalado. Alguém trocou um disjuntor, ligou uma bomba nova, e o unifilar ficou para trás. Com o Zig Electron, o eletricista fotografa o quadro, faz a termografia com a câmera Fluke iSee e mede as correntes. Agentes de IA conferem tudo com o projeto original, apontam o que mudou, emitem o relatório técnico e as não conformidades pelas normas ABNT e atualizam o projeto. Se o quadro não tem projeto, o agente cria um.</p>
      <div class="cta"><a class="btn" href="#contato" data-demo="Zig Electron">Agendar demonstração</a></div>
     </div>
     <div class="gain">
      <h3>O que a sua empresa ganha</h3>
      <ul>
-      <li><b>Vídeo de cada quadro auditado por IA:</b> o que faltou é pedido antes de o eletricista sair</li>
-      <li><b>Termografia com a câmera Fluke iSee:</b> temperatura de cada fase e ponto quente apontado</li>
-      <li><b>Projeto atualizado durante a inspeção:</b> unifilar desenhado e revisado pela NBR 5410</li>
-      <li><b>Comparação automática</b> entre o projeto original e o que está instalado</li>
-      <li><b>Relatório técnico padronizado,</b> pronto para o engenheiro responsável</li>
+      <li>Foto do quadro conferida com o projeto original, componente por componente</li>
+      <li>Termografia com a câmera Fluke iSee e correntes medidas, com o balanceamento das fases conferido</li>
+      <li>Disjuntor trocado, carga nova e item faltando apontados no modelo 3D do quadro</li>
+      <li>Relatório técnico e relatórios de não conformidade pelas normas ABNT, prontos para o engenheiro</li>
+      <li>Projeto executado pelos agentes de IA: atualizado, ou criado do zero quando não existe</li>
      </ul>
     </div>
    </div>
+   <figure class="shot demo" id="demoEl" data-t="7000">
+    <div class="dm-img">
+     <img class="on" src="midia/electron-passo1.jpg" alt="Foto do quadro QD-03 comparada com o unifilar original R00, com tabela de divergências">
+     <img src="midia/electron-passo2.jpg" alt="Termografia da Fluke iSee com a fase C a 82,7 °C e gráfico das correntes por fase" loading="lazy">
+     <img src="midia/electron-passo3.jpg" alt="Modelo 3D do quadro com o disjuntor geral trocado, a carga nova e o DPS ausente marcados" loading="lazy">
+     <img src="midia/electron-passo4.jpg" alt="Verificação do unifilar e decisão entre atualizar o projeto ou criar um novo" loading="lazy">
+     <img src="midia/electron-passo5.jpg" alt="Relatório técnico de inspeção com constatações, recomendações e referências ABNT" loading="lazy">
+     <img src="midia/electron-passo6.jpg" alt="Relatório de não conformidade com evidências de termografia e correntes, ação corretiva e prazo" loading="lazy">
+     <img src="midia/electron-passo7.jpg" alt="Modelo 3D do projeto R01 com o DPS inserido, unifilar R01 e tarefas executadas pelos agentes" loading="lazy">
+    </div>
+    <ol class="dm-steps">
+     <li class="on"><button type="button"><span>1</span><b>Foto e projeto</b><small>O eletricista envia a foto e o agente confere com o projeto original.</small></button><i></i></li>
+     <li><button type="button"><span>2</span><b>Termografia e correntes</b><small>Fluke iSee e alicate: o agente confere o balanceamento das fases.</small></button><i></i></li>
+     <li><button type="button"><span>3</span><b>O que mudou</b><small>Componentes trocados e cargas novas apontados no modelo 3D.</small></button><i></i></li>
+     <li><button type="button"><span>4</span><b>Unifilar</b><small>O agente verifica se existe unifilar e se o projeto está atualizado.</small></button><i></i></li>
+     <li><button type="button"><span>5</span><b>Relatório técnico</b><small>Constatações e recomendações pelas normas ABNT.</small></button><i></i></li>
+     <li><button type="button"><span>6</span><b>Não conformidades</b><small>Um relatório por problema, com evidência, ação e prazo.</small></button><i></i></li>
+     <li><button type="button"><span>7</span><b>Projeto R01</b><small>Os agentes executam o projeto. Sem projeto, criam um.</small></button><i></i></li>
+    </ol>
+    <figcaption>Inspeção de um quadro em sete passos, do campo ao projeto atualizado. Dados de demonstração; modelo 3D ilustrativo.</figcaption>
+   </figure>
    <figure class="shot ilus">
     <div class="ilus-sc">
     <svg viewBox="0 0 1160 460" role="img" aria-label="Eletricista grava em vídeo um quadro elétrico com a câmera térmica no celular; o agente de IA audita o vídeo e a termografia em tempo real">
@@ -357,7 +404,7 @@ footer a:hover{color:#fff}
      <!-- agente de IA -->
      <rect x="802" y="40" width="330" height="380" fill="#fff" stroke="#d6dbe1"/>
      <rect x="802" y="40" width="330" height="42" fill="#13243a"/>
-     <text x="818" y="66" font-size="12" font-weight="600" letter-spacing="1.2" fill="#fff">AGENTE DE IA · AUDITORIA</text>
+     <text x="818" y="66" font-size="12" font-weight="600" fill="#fff">Auditoria do agente de IA</text>
      <circle cx="1068" cy="61" r="4" fill="#2fbf71"/>
      <text x="1078" y="65" font-size="11" fill="#9fb6d3">ao vivo</text>
      <g font-size="13" fill="#344150">
@@ -374,9 +421,9 @@ footer a:hover{color:#fff}
       <rect x="1086" y="99" width="34" height="18" fill="#f2f8f4" stroke="#b5d4c2"/><text x="1103" y="112" fill="#1d6542">OK</text>
       <rect x="1086" y="139" width="34" height="18" fill="#f2f8f4" stroke="#b5d4c2"/><text x="1103" y="152" fill="#1d6542">OK</text>
       <rect x="1086" y="179" width="34" height="18" fill="#f2f8f4" stroke="#b5d4c2"/><text x="1103" y="192" fill="#1d6542">OK</text>
-      <rect x="1060" y="219" width="60" height="18" fill="#fbf1f0" stroke="#e5b9b4"/><text x="1090" y="232" fill="#a32d22">CRÍTICO</text>
-      <rect x="1060" y="259" width="60" height="18" fill="#fbf1f0" stroke="#e5b9b4"/><text x="1090" y="272" fill="#a32d22">INCLUIR</text>
-      <rect x="1060" y="299" width="60" height="18" fill="#faf7ee" stroke="#dccfa6"/><text x="1090" y="312" fill="#6a5414">PEDIDO</text>
+      <rect x="1060" y="219" width="60" height="18" fill="#fbf1f0" stroke="#e5b9b4"/><text x="1090" y="232" fill="#a32d22">Crítico</text>
+      <rect x="1060" y="259" width="60" height="18" fill="#fbf1f0" stroke="#e5b9b4"/><text x="1090" y="272" fill="#a32d22">Incluir</text>
+      <rect x="1060" y="299" width="60" height="18" fill="#faf7ee" stroke="#dccfa6"/><text x="1090" y="312" fill="#6a5414">Pedido</text>
      </g>
      <text x="818" y="372" font-size="12" font-weight="600" fill="#13243a">Unifilar do QD-03 atualizado · R01</text>
      <text x="818" y="392" font-size="12" fill="#5d6876">Agente de normas revisando pela NBR 5410</text>
@@ -393,9 +440,9 @@ footer a:hover{color:#fff}
    <div class="how">
     <h3>Como funciona</h3>
     <div class="steps">
-     <div><span>1</span><p>O eletricista grava um vídeo de cada quadro, com a câmera térmica Fluke iSee acoplada ao celular.</p></div>
-     <div><span>2</span><p>Agentes de IA auditam o vídeo e a termografia na hora e pedem o que faltou antes de ele sair do local.</p></div>
-     <div><span>3</span><p>Os agentes atualizam o unifilar, comparam com o projeto original e entregam o relatório ao engenheiro.</p></div>
+     <div><span>1</span><p>O eletricista fotografa e filma o quadro, faz a termografia com a câmera Fluke iSee e mede as correntes.</p></div>
+     <div><span>2</span><p>Os agentes de IA conferem com o projeto original, o balanceamento das fases, as trocas de componentes e o unifilar, e pedem o que faltou antes de ele sair.</p></div>
+     <div><span>3</span><p>Saem o relatório técnico, as não conformidades e o projeto atualizado, para o engenheiro revisar e assinar.</p></div>
     </div>
    </div>
    <p class="problem" style="font-size:13px;color:var(--muted);margin-top:24px">O Zig Electron não emite ART. A responsabilidade técnica continua com o engenheiro habilitado da sua empresa.</p>
@@ -409,17 +456,17 @@ footer a:hover{color:#fff}
     <div>
      <div class="name">VAP <span class="badge op">Em operação</span></div>
      <h2>Carona entre colaboradores, com segurança</h2>
-     <p class="problem"><b>Muitos funcionários fazem o mesmo trajeto todos os dias, cada um no seu carro.</b> A VAP junta quem vai para o mesmo lugar, no mesmo horário, e registra cada viagem.</p>
+     <p class="problem">Muitos funcionários fazem o mesmo trajeto todos os dias, cada um no seu carro. A VAP junta quem vai para o mesmo lugar, no mesmo horário, e registra cada viagem.</p>
      <div class="cta"><a class="btn" href="#contato" data-demo="VAP">Agendar demonstração</a></div>
     </div>
     <div class="gain">
      <h3>O que a sua empresa ganha</h3>
      <ul>
-      <li><b>Menos gasto com deslocamento</b> para os colaboradores</li>
-      <li><b>Segurança:</b> foto na hora de quem dirige, do carro e da placa</li>
-      <li><b>Privacidade:</b> o telefone só aparece depois que a carona é aceita</li>
-      <li><b>Registro de cada viagem,</b> com trajeto, data e horário</li>
-      <li><b>Android, iPhone e computador</b></li>
+      <li>Menos gasto com deslocamento para os colaboradores</li>
+      <li>Foto na hora de quem dirige, do carro e da placa</li>
+      <li>O telefone só aparece depois que a carona é aceita</li>
+      <li>Registro de cada viagem, com trajeto, data e horário</li>
+      <li>Android, iPhone e computador</li>
      </ul>
     </div>
    </div>
@@ -442,17 +489,17 @@ footer a:hover{color:#fff}
     <div>
      <div class="name">Zig Actives <span class="badge op">Em operação</span></div>
      <h2>Automação do ar-condicionado pela internet, em aparelhos novos e antigos</h2>
-     <p class="problem"><b>O ar-condicionado só recebe atenção quando para.</b> Aí já tem sala quente, reclamação e conserto caro. Com o Zig Actives, é só conectar: o aparelho que você já tem, novo ou antigo, passa a ser comandado e acompanhado pela internet, e a manutenção recebe o aviso antes da quebra. Já em uso na Vale.</p>
+     <p class="problem">O ar-condicionado só recebe atenção quando para. Aí já tem sala quente, reclamação e conserto caro. Com o Zig Actives, é só conectar: o aparelho que você já tem, novo ou antigo, passa a ser comandado e acompanhado pela internet, e a manutenção recebe o aviso antes da quebra. Já em uso na Vale.</p>
      <div class="cta"><a class="btn" href="#contato" data-demo="Zig Actives">Agendar demonstração</a></div>
     </div>
     <div class="gain">
      <h3>O que a sua empresa ganha</h3>
      <ul>
-      <li><b>É só conectar:</b> a placa vai no aparelho que você já tem, novo ou antigo, sem trocar o equipamento</li>
-      <li><b>Liga, desliga e ajusta a temperatura pela internet,</b> pelo infravermelho do próprio aparelho</li>
-      <li><b>Manutenção antes da quebra:</b> alarmes de capacitor, contator, motores e tubo congelando</li>
-      <li><b>Todos os aparelhos em uma tela,</b> com histórico e tendência de cada um</li>
-      <li><b>Continua registrando sem internet</b> e guarda o histórico em cartão de memória</li>
+      <li>A placa vai no aparelho que você já tem, novo ou antigo, sem trocar o equipamento</li>
+      <li>Liga, desliga e ajusta a temperatura pela internet, pelo infravermelho do próprio aparelho</li>
+      <li>Alarmes de capacitor, contator, motores e tubo congelando, antes da quebra</li>
+      <li>Todos os aparelhos em uma tela, com histórico e tendência de cada um</li>
+      <li>Continua registrando sem internet e guarda o histórico em cartão de memória</li>
      </ul>
     </div>
    </div>
@@ -464,6 +511,21 @@ footer a:hover{color:#fff}
      <div><span>3</span><p>A central envia tudo pela internet: a manutenção acompanha, comanda e recebe os alarmes.</p></div>
     </div>
    </div>
+   <figure class="shot demo" id="demoAct">
+    <div class="dm-img">
+     <img class="on" src="midia/actives-passo1.jpg" alt="Kit Zig Actives no chão, ao lado da condensadora: caixa com antena, alicates de corrente, sonda de temperatura e fios de tensão">
+     <img src="midia/actives-passo2.jpg" alt="Condensadora com a tampa de serviço aberta, mostrando contator, capacitor e bornes" loading="lazy">
+     <img src="midia/actives-passo3.jpg" alt="Alicates de corrente presos nos fios, fios de tensão nos bornes, sonda no tubo fino e caixa Zig Actives fixada na lateral" loading="lazy">
+     <img src="midia/actives-passo4.jpg" alt="Condensadora fechada com a caixa Zig Actives instalada na lateral" loading="lazy">
+    </div>
+    <ol class="dm-steps">
+     <li class="on"><button type="button"><span>1</span><b>Kit pronto</b><small>Caixa com antena, alicates de corrente, sonda de temperatura e fios de tensão.</small></button><i></i></li>
+     <li><button type="button"><span>2</span><b>Abre a tampa</b><small>Só a tampa de serviço da condensadora.</small></button><i></i></li>
+     <li><button type="button"><span>3</span><b>Conecta os sensores</b><small>Alicates nos fios, tensão nos bornes e sonda no tubo, sem cortar nenhum fio.</small></button><i></i></li>
+     <li><button type="button"><span>4</span><b>Pronto</b><small>Fecha a tampa: o aparelho passa a ser acompanhado e comandado pela internet.</small></button><i></i></li>
+    </ol>
+    <figcaption>Instalação do Zig Actives na condensadora, em quatro passos. Ilustração em 3D.</figcaption>
+   </figure>
    <figure class="shot duo">
     <img src="midia/zig-actives-placa.jpg" alt="Placa da evaporadora dentro da caixa, em vista explodida" loading="lazy" width="866" height="1075">
     <div class="spec">
@@ -544,6 +606,13 @@ document.addEventListener('click',e=>{
  if(d){$('#productselect').value=d.dataset.demo||'Conhecer todas as soluções';setTimeout(()=>$('#lead [name=Nome]').focus({preventScroll:true}),500)}
  const row=e.target.closest('tr[data-href]');
  if(row&&!e.target.closest('a'))location.hash=row.dataset.href;
+});
+
+document.querySelectorAll('figure.demo').forEach(f=>{
+ const im=[...f.querySelectorAll('.dm-img img')],st=[...f.querySelectorAll('.dm-steps li')],T=+f.dataset.t||5000;let i=0,t=null;
+ const go=n=>{i=n;im.forEach((e,k)=>e.classList.toggle('on',k===i));st.forEach((e,k)=>{e.classList.remove('on');if(k===i){void e.offsetWidth;e.classList.add('on')}});clearTimeout(t);t=setTimeout(()=>go((i+1)%im.length),T)};
+ st.forEach((e,k)=>e.querySelector('button').addEventListener('click',()=>go(k)));
+ new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();go(0)}},{threshold:.3}).observe(f);
 });
 
 function fallback(r,message,subject,intro){
