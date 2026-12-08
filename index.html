@@ -124,6 +124,24 @@ figure.duo figcaption{grid-column:1/-1}
 .dm-steps i{position:absolute;left:0;top:-1px;height:2px;width:0;background:var(--navy)}
 .dm-steps li.on i{animation:dmbar 5s linear forwards}
 @keyframes dmbar{to{width:100%}}
+.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.tl li{padding:16px;border-right:1px solid var(--line)}
+.tl li:last-child{border-right:0}
+.tl-img{display:block;width:100%;padding:0;border:1px solid var(--line);background:#eef1f4;cursor:zoom-in}
+.tl-img img{aspect-ratio:4/5;object-fit:cover}
+.sq .tl-img img{aspect-ratio:1}
+.tl span{display:block;margin-top:12px;font-size:13px;font-weight:600;color:var(--blue)}
+.tl b{display:block;color:var(--navy);font-weight:600;margin:2px 0 4px}
+.tl small{display:block;font-size:13px;color:var(--muted);line-height:1.45}
+figure.central{max-width:760px}
+.cw{position:relative;aspect-ratio:1440/1118;overflow:hidden;background:#0b1220}
+.cw iframe{position:absolute;left:0;top:0;width:1440px;height:1118px;border:0;transform-origin:0 0}
+dialog.zoom{padding:0;border:1px solid var(--line);max-width:94vw;max-height:94vh;background:#fff}
+dialog.zoom::backdrop{background:rgba(10,20,35,.72)}
+dialog.zoom img{display:block;max-width:94vw;max-height:calc(94vh - 44px);width:auto;height:auto}
+dialog.zoom form{display:flex;justify-content:flex-end;border-bottom:1px solid var(--line)}
+dialog.zoom button{background:none;border:0;padding:10px 16px;font:inherit;color:var(--navy);cursor:pointer}
+
 #demoEl .dm-img{aspect-ratio:1600/840;background:#eef1f4}
 #demoEl .dm-steps{grid-template-columns:repeat(7,1fr)}
 #demoEl .dm-steps button{padding:12px 12px 14px}
@@ -192,6 +210,9 @@ footer a:hover{color:#fff}
  #demoEl .dm-steps li{border-top:1px solid var(--line);border-right:1px solid var(--line)}
  #demoEl .dm-steps li:nth-child(-n+2){border-top:0}
  #demoEl .dm-steps li:nth-child(2n){border-right:0}
+ .tl{grid-template-columns:1fr 1fr}
+ .tl li:nth-child(2n){border-right:0}
+ .tl li:nth-child(n+3){border-top:1px solid var(--line)}
  figure.duo{grid-template-columns:1fr}
  figure.duo img{border-right:0;border-bottom:1px solid var(--line)}
  figure.duo .spec{padding:20px 16px}
@@ -260,7 +281,7 @@ footer a:hover{color:#fff}
     <div>
      <div class="name">Zig Clean <span class="badge op">Em operação</span></div>
      <h2>Limpeza comprovada, sala por sala</h2>
-     <p class="problem">Hoje, saber se uma sala foi limpa depende da palavra da equipe. Quando chega uma reclamação, não há como provar o que foi feito. Com o Zig Clean, cada limpeza fica registrada no próprio local, com foto e horário.</p>
+     <p class="problem">Hoje, saber se uma sala foi limpa depende da palavra da equipe. Quando chega uma reclamação, não há como provar o que foi feito. Com o Zig Clean, cada limpeza fica registrada no próprio local, com vídeo do antes e do depois e horário.</p>
      <div class="cta"><a class="btn" href="#contato" data-demo="Zig Clean">Agendar demonstração</a></div>
     </div>
     <div class="gain">
@@ -278,15 +299,18 @@ footer a:hover{color:#fff}
     <h3>Como funciona</h3>
     <div class="steps">
      <div><span>1</span><p>Cada sala ganha uma etiqueta com o roteiro de limpeza.</p></div>
-     <div><span>2</span><p>Ao terminar, a equipe encosta o celular na etiqueta e tira uma foto.</p></div>
+     <div><span>2</span><p>Na sala, a equipe grava o antes e o depois em vídeo, e o app confere o tempo mínimo.</p></div>
      <div><span>3</span><p>Gestor e fiscal veem no painel o que foi feito, quando e por quem.</p></div>
     </div>
    </div>
-   <figure class="shot">
-    <video controls muted playsinline preload="none" poster="midia/zig-clean-demo.jpg">
-     <source src="midia/zig-clean-demo.mp4" type="video/mp4">
-    </video>
-    <figcaption>Zig Clean em operação, em pouco mais de 1 minuto: andamento da rota, radar do turno, desvios aceitos e rejeitados. Telas reais; nomes de pessoas e locais trocados por fictícios.</figcaption>
+   <figure class="shot tiles" id="tilesClean">
+    <ol class="tl">
+     <li><button type="button" class="tl-img" data-full="midia/clean-passo1.jpg" aria-label="Ampliar: Rota do turno"><img src="midia/clean-passo1-p.jpg" alt="App da equipe: lista de locais da rota com programado, realizado e falta" loading="lazy" width="480" height="600"></button><span>1</span><b>Rota do turno</b><small>A equipe vê os locais do dia, o que já foi feito e o que falta.</small></li>
+     <li><button type="button" class="tl-img" data-full="midia/clean-passo2.jpg" aria-label="Ampliar: Escolhe o local"><img src="midia/clean-passo2-p.jpg" alt="App da equipe: ícones das salas do local escolhido e relógio da atividade" loading="lazy" width="480" height="600"></button><span>2</span><b>Escolhe o local</b><small>Cada sala aparece com o seu ícone: salão, auditório, copa, vestiário.</small></li>
+     <li><button type="button" class="tl-img" data-full="midia/clean-passo3.jpg" aria-label="Ampliar: Antes e depois em vídeo"><img src="midia/clean-passo3-p.jpg" alt="App da equipe: vídeos do antes e do depois salvos e aviso de tempo abaixo do esperado" loading="lazy" width="480" height="600"></button><span>3</span><b>Antes e depois em vídeo</b><small>O app grava o antes e o depois e avisa quando o tempo ficou abaixo do mínimo da sala.</small></li>
+     <li><button type="button" class="tl-img" data-full="midia/clean-passo4.jpg" aria-label="Ampliar: Painel do líder"><img src="midia/clean-passo4-p.jpg" alt="Painel do líder: indicadores do turno e andamento de cada local da rota" loading="lazy" width="480" height="600"></button><span>4</span><b>Painel do líder</b><small>Limpezas feitas, alertas e o andamento de cada local, ao vivo.</small></li>
+    </ol>
+    <figcaption>Telas reais do Zig Clean, com nomes de pessoas e locais fictícios. Toque na imagem para ampliar.</figcaption>
    </figure>
   </div>
  </section>
@@ -505,20 +529,14 @@ footer a:hover{color:#fff}
      <div><span>3</span><p>A central envia tudo pela internet: a manutenção acompanha, comanda e recebe os alarmes.</p></div>
     </div>
    </div>
-   <figure class="shot demo" id="demoAct">
-    <div class="dm-img">
-     <img class="on" src="midia/actives-passo1.jpg" alt="Kit Zig Actives no chão, ao lado da condensadora: caixa com antena, alicates de corrente, sonda de temperatura e fios de tensão">
-     <img src="midia/actives-passo2.jpg" alt="Condensadora com a tampa de serviço aberta, mostrando contator, capacitor e bornes" loading="lazy">
-     <img src="midia/actives-passo3.jpg" alt="Alicates de corrente presos nos fios, fios de tensão nos bornes, sonda no tubo fino e caixa Zig Actives fixada na lateral" loading="lazy">
-     <img src="midia/actives-passo4.jpg" alt="Condensadora fechada com a caixa Zig Actives instalada na lateral" loading="lazy">
-    </div>
-    <ol class="dm-steps">
-     <li class="on"><button type="button"><span>1</span><b>Kit pronto</b><small>Caixa com antena, alicates de corrente, sonda de temperatura e fios de tensão.</small></button><i></i></li>
-     <li><button type="button"><span>2</span><b>Abre a tampa</b><small>Só a tampa de serviço da condensadora.</small></button><i></i></li>
-     <li><button type="button"><span>3</span><b>Conecta os sensores</b><small>Alicates nos fios, tensão nos bornes e sonda no tubo, sem cortar nenhum fio.</small></button><i></i></li>
-     <li><button type="button"><span>4</span><b>Pronto</b><small>Fecha a tampa: o aparelho passa a ser acompanhado e comandado pela internet.</small></button><i></i></li>
+   <figure class="shot tiles sq" id="tilesAct">
+    <ol class="tl">
+     <li><button type="button" class="tl-img" data-full="midia/actives-passo1.jpg" aria-label="Ampliar: Kit pronto"><img src="midia/actives-passo1-p.jpg" alt="Kit Zig Actives ao lado da condensadora" loading="lazy" width="600" height="600"></button><span>1</span><b>Kit pronto</b><small>Caixa com antena, alicates de corrente, sonda de temperatura e fios de tensão.</small></li>
+     <li><button type="button" class="tl-img" data-full="midia/actives-passo2.jpg" aria-label="Ampliar: Abre a tampa"><img src="midia/actives-passo2-p.jpg" alt="Condensadora com a tampa de serviço aberta" loading="lazy" width="600" height="600"></button><span>2</span><b>Abre a tampa</b><small>Só a tampa de serviço da condensadora.</small></li>
+     <li><button type="button" class="tl-img" data-full="midia/actives-passo3.jpg" aria-label="Ampliar: Conecta os sensores"><img src="midia/actives-passo3-p.jpg" alt="Sensores conectados e caixa Zig Actives fixada na lateral" loading="lazy" width="600" height="600"></button><span>3</span><b>Conecta os sensores</b><small>Alicates nos fios, tensão nos bornes e sonda no tubo, sem cortar nenhum fio.</small></li>
+     <li><button type="button" class="tl-img" data-full="midia/actives-passo4.jpg" aria-label="Ampliar: Pronto"><img src="midia/actives-passo4-p.jpg" alt="Condensadora fechada com a caixa Zig Actives instalada" loading="lazy" width="600" height="600"></button><span>4</span><b>Pronto</b><small>Fecha a tampa: o aparelho passa a ser acompanhado e comandado pela internet.</small></li>
     </ol>
-    <figcaption>Instalação do Zig Actives na condensadora, em quatro passos. Ilustração em 3D.</figcaption>
+    <figcaption>Instalação do Zig Actives na condensadora, em quatro passos. Ilustração em 3D. Toque na imagem para ampliar.</figcaption>
    </figure>
    <figure class="shot duo">
     <img src="midia/zig-actives-placa.jpg" alt="Placa da evaporadora dentro da caixa, em vista explodida" loading="lazy" width="866" height="1075">
@@ -535,11 +553,9 @@ footer a:hover{color:#fff}
     </div>
     <figcaption>Placa da evaporadora dentro da caixa, em vista explodida: entradas dos cabos, janelas do infravermelho e sensor de temperatura e umidade. Desenho do projeto 3D.</figcaption>
    </figure>
-   <figure class="shot">
-    <video controls muted playsinline preload="none" poster="midia/zig-actives-demo.jpg">
-     <source src="midia/zig-actives-demo.mp4" type="video/mp4">
-    </video>
-    <figcaption>Tela real da central do Zig Actives, em modo de demonstração: aparelho acompanhado ao vivo, comando à distância e alarmes de capacitor, tubo congelando e contator, com a saúde de cada componente.</figcaption>
+   <figure class="shot central">
+    <div class="cw"><iframe src="central/" title="Central do Zig Actives em modo de simulação" loading="lazy" tabindex="0"></iframe></div>
+    <figcaption>Sala de controle do Zig Actives, ao vivo em modo de simulação. Em Simular condição, escolha um defeito e veja o alarme.</figcaption>
    </figure>
   </div>
  </section>
@@ -601,6 +617,11 @@ document.addEventListener('click',e=>{
  const row=e.target.closest('tr[data-href]');
  if(row&&!e.target.closest('a'))location.hash=row.dataset.href;
 });
+
+document.querySelectorAll('.cw').forEach(w=>{const f=w.querySelector('iframe');const k=()=>f.style.transform='scale('+(w.clientWidth/1440)+')';k();new ResizeObserver(k).observe(w)});
+(()=>{const d=document.createElement('dialog');d.className='zoom';d.innerHTML='<form method="dialog"><button>Fechar</button></form><img alt="">';document.body.append(d);
+ const im=d.querySelector('img');document.addEventListener('click',e=>{const b=e.target.closest('.tl-img');if(b){im.src=b.dataset.full;im.alt=b.querySelector('img').alt;d.showModal()}else if(e.target===d)d.close()});
+})();
 
 document.querySelectorAll('figure.demo').forEach(f=>{
  const im=[...f.querySelectorAll('.dm-img img')],st=[...f.querySelectorAll('.dm-steps li')],T=+f.dataset.t||5000;let i=0,t=null;
