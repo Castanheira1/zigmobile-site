@@ -101,6 +101,7 @@ h1{font-size:clamp(34px,4.2vw,54px);line-height:1.08;font-weight:600;letter-spac
 figure.shot{margin-top:40px;border:1px solid var(--line);background:#fff}
 figure.shot img,figure.shot video{display:block;width:100%;height:auto}
 figure.shot video{background:#13243a}
+figure.ilus svg{display:block;width:100%;height:auto}
 figure.shot figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line)}
 
 /* Como começar e contato */
@@ -156,6 +157,8 @@ footer a:hover{color:#fff}
  .steps div,.start div{border-right:0;margin-right:0;border-bottom:1px solid var(--line);padding:14px 0}
  .start div:nth-child(n+3){margin-top:0}
  .form{grid-template-columns:1fr}
+ .ilus-sc{overflow-x:auto}
+ figure.ilus svg{min-width:760px}
 }
 </style>
 </head>
@@ -205,7 +208,7 @@ footer a:hover{color:#fff}
     <thead><tr><th>A sua empresa precisa</th><th>Solução</th><th class="hide-sm">Situação</th><th class="hide-sm"></th></tr></thead>
     <tbody>
      <tr data-href="#zig-clean"><td>Comprovar que a limpeza foi feita em cada sala, no horário combinado</td><td class="p">Zig Clean</td><td class="hide-sm"><span class="badge op">Em operação</span></td><td class="go hide-sm"><a href="#zig-clean">Ver como funciona →</a></td></tr>
-     <tr data-href="#zig-electron"><td>Inspecionar quadros elétricos sem voltar a campo por falta de foto ou medição</td><td class="p">Zig Electron</td><td class="hide-sm"><span class="badge pro">Protótipo</span></td><td class="go hide-sm"><a href="#zig-electron">Ver como funciona →</a></td></tr>
+     <tr data-href="#zig-electron"><td>Inspecionar quadros elétricos com vídeo e termografia, auditados por IA, sem voltar a campo</td><td class="p">Zig Electron</td><td class="hide-sm"><span class="badge pro">Protótipo</span></td><td class="go hide-sm"><a href="#zig-electron">Ver como funciona →</a></td></tr>
      <tr data-href="#vap"><td>Organizar caronas entre funcionários, com segurança</td><td class="p">VAP</td><td class="hide-sm"><span class="badge op">Em operação</span></td><td class="go hide-sm"><a href="#vap">Ver como funciona →</a></td></tr>
      <tr data-href="#zig-actives"><td>Saber que um ar-condicionado vai dar problema antes de ele parar</td><td class="p">Zig Actives</td><td class="hide-sm"><span class="badge dev">Em desenvolvimento</span></td><td class="go hide-sm"><a href="#zig-actives">Ver como funciona →</a></td></tr>
     </tbody>
@@ -257,33 +260,131 @@ footer a:hover{color:#fff}
    <div class="head">
     <div>
      <div class="name">Zig Electron <span class="badge pro">Protótipo funcional</span></div>
-     <h2>Inspeção elétrica completa na primeira visita</h2>
-     <p class="problem"><b>Relatório que volta porque faltou uma foto ou uma medição é nova viagem a campo e prazo perdido.</b> O Zig Electron guia o técnico em cada quadro elétrico e só deixa encerrar quando está tudo registrado.</p>
+     <h2>Inspeção elétrica com termografia e IA, resolvida na primeira visita</h2>
+     <p class="problem"><b>Relatório que volta porque faltou uma imagem ou uma medição é nova viagem a campo e prazo perdido.</b> Com o Zig Electron, o eletricista grava um vídeo de cada quadro com a câmera térmica Fluke iSee no celular. Agentes de IA auditam o vídeo e a termografia na hora, pedem o que faltou e, enquanto ele ainda está em campo, já atualizam e revisam o projeto do quadro.</p>
      <div class="cta"><a class="btn" href="#contato" data-demo="Zig Electron">Agendar demonstração</a></div>
     </div>
     <div class="gain">
      <h3>O que a sua empresa ganha</h3>
      <ul>
-      <li><b>Sem retrabalho</b> por falta de informação</li>
-      <li><b>Todos os quadros cadastrados,</b> com localização e situação de cada um</li>
-      <li><b>Pontos críticos destacados</b> para priorizar a manutenção</li>
-      <li><b>Comparação automática</b> entre o projeto e o que está instalado</li>
+      <li><b>Vídeo de cada quadro auditado por IA:</b> o que faltou é pedido antes de o eletricista sair</li>
+      <li><b>Termografia com a câmera Fluke iSee:</b> temperatura de cada fase e ponto quente apontado</li>
+      <li><b>Projeto atualizado durante a inspeção:</b> unifilar desenhado e revisado pela NBR 5410</li>
+      <li><b>Comparação automática</b> entre o projeto original e o que está instalado</li>
       <li><b>Relatório técnico padronizado,</b> pronto para o engenheiro responsável</li>
      </ul>
     </div>
    </div>
+   <figure class="shot ilus">
+    <div class="ilus-sc">
+    <svg viewBox="0 0 1160 460" role="img" aria-label="Eletricista grava em vídeo um quadro elétrico com a câmera térmica no celular; o agente de IA audita o vídeo e a termografia em tempo real">
+     <rect width="1160" height="460" fill="#f5f6f8"/>
+     <line x1="0" y1="420" x2="770" y2="420" stroke="#c9d0d8" stroke-width="2"/>
+     <!-- quadro elétrico -->
+     <polygon points="40,80 6,100 6,402 40,420" fill="#b9c2cc" stroke="#8f9aa6"/>
+     <rect x="40" y="80" width="200" height="340" fill="#c7ced6" stroke="#8f9aa6"/>
+     <rect x="55" y="95" width="170" height="310" fill="#e9ecef"/>
+     <rect x="65" y="104" width="150" height="12" fill="#7d8894"/>
+     <rect x="65" y="132" width="150" height="5" fill="#9ba3ab"/>
+     <g fill="#fff" stroke="#aab2bb">
+      <rect x="68" y="124" width="14" height="30"/><rect x="86" y="124" width="14" height="30"/><rect x="104" y="124" width="14" height="30"/><rect x="122" y="124" width="14" height="30"/><rect x="140" y="124" width="14" height="30"/><rect x="158" y="124" width="14" height="30"/><rect x="176" y="124" width="14" height="30"/><rect x="194" y="124" width="14" height="30"/>
+     </g>
+     <rect x="65" y="164" width="150" height="10" fill="#7d8894"/>
+     <rect x="105" y="186" width="70" height="66" fill="#3b4654"/>
+     <rect x="129" y="202" width="22" height="16" fill="#c0392b"/>
+     <rect x="70" y="270" width="140" height="9" fill="#c07a46"/>
+     <rect x="70" y="286" width="140" height="9" fill="#c07a46"/>
+     <rect x="70" y="302" width="140" height="9" fill="#c07a46"/>
+     <path d="M95 311V405M140 311V405M185 311V405" stroke="#3a3f45" stroke-width="7"/>
+     <circle cx="190" cy="306" r="20" fill="#e4572e" opacity=".18"/>
+     <circle cx="190" cy="306" r="11" fill="#e4572e" opacity=".4"/>
+     <circle cx="190" cy="306" r="5" fill="#e4572e"/>
+     <rect x="60" y="372" width="46" height="18" fill="#fff" stroke="#8f9aa6"/>
+     <text x="83" y="385" font-size="10" text-anchor="middle" fill="#344150">QD-03</text>
+     <!-- campo de visão da câmera -->
+     <polygon points="300,205 222,112 222,330" fill="#2b5c95" opacity=".1"/>
+     <!-- eletricista -->
+     <rect x="352" y="404" width="30" height="16" rx="3" fill="#1a2430"/>
+     <rect x="396" y="404" width="32" height="16" rx="3" fill="#1a2430"/>
+     <rect x="354" y="296" width="26" height="112" fill="#2b3a4d"/>
+     <rect x="398" y="296" width="26" height="112" fill="#2b3a4d"/>
+     <line x1="422" y1="190" x2="432" y2="282" stroke="#1a3352" stroke-width="18" stroke-linecap="round"/>
+     <rect x="344" y="166" width="90" height="140" rx="12" fill="#1f3a5f"/>
+     <rect x="344" y="240" width="90" height="8" fill="#c9d1da"/>
+     <rect x="344" y="262" width="90" height="8" fill="#c9d1da"/>
+     <rect x="380" y="148" width="16" height="22" fill="#c99572"/>
+     <circle cx="388" cy="128" r="24" fill="#c99572"/>
+     <circle cx="373" cy="128" r="2.2" fill="#1a2430"/>
+     <path d="M362 122a26 26 0 0 1 52 0z" fill="#f4f5f7" stroke="#9aa5b1"/>
+     <rect x="350" y="119" width="62" height="7" rx="3" fill="#f4f5f7" stroke="#9aa5b1"/>
+     <polyline points="360,184 330,216 304,208" fill="none" stroke="#1f3a5f" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+     <circle cx="302" cy="208" r="9" fill="#c99572"/>
+     <rect x="290" y="186" width="16" height="36" rx="3" fill="#111a24"/>
+     <rect x="284" y="194" width="8" height="14" rx="2" fill="#4a5664"/>
+     <circle cx="288" cy="201" r="2.5" fill="#9fb6d3"/>
+     <!-- linhas de chamada -->
+     <path d="M306 190L480 78M306 220L480 252" stroke="#8f9aa6" stroke-dasharray="5 5"/>
+     <!-- tela do celular, ampliada -->
+     <rect x="480" y="60" width="270" height="206" rx="16" fill="#111a24"/>
+     <svg x="494" y="74" width="242" height="172" viewBox="0 0 242 172" preserveAspectRatio="none">
+      <image href="midia/inspecao-termica.jpg" x="0" y="-4.75" width="242" height="181.5"/>
+     </svg>
+     <circle cx="667" cy="162" r="11" fill="none" stroke="#fff" stroke-width="2"/>
+     <path d="M667 146v32M651 162h32" stroke="#fff" stroke-width="1.5"/>
+     <rect x="683" y="128" width="50" height="20" fill="#0b1626" opacity=".85" stroke="#fff"/>
+     <text x="708" y="142" font-size="11" font-weight="600" text-anchor="middle" fill="#fff">82,7 °C</text>
+     <rect x="494" y="74" width="80" height="20" fill="#0b1626" opacity=".75"/>
+     <circle cx="505" cy="84" r="4" fill="#e53935"/>
+     <text x="514" y="88" font-size="11" fill="#fff">REC 00:32</text>
+     <rect x="494" y="222" width="242" height="24" fill="#0b1626" opacity=".75"/>
+     <text x="615" y="238" font-size="11" text-anchor="middle" fill="#fff">A 46,9 °C · B 48,9 °C · C 82,7 °C</text>
+     <text x="480" y="292" font-size="14" font-weight="600" fill="#13243a">Vídeo e termografia de cada quadro</text>
+     <text x="480" y="312" font-size="13" fill="#5d6876">Câmera térmica Fluke iSee acoplada ao celular</text>
+     <!-- envio -->
+     <path d="M756 163H790" stroke="#2b5c95" stroke-width="2" stroke-dasharray="5 4"/>
+     <path d="M790 157l9 6-9 6z" fill="#2b5c95"/>
+     <!-- agente de IA -->
+     <rect x="802" y="40" width="330" height="380" fill="#fff" stroke="#d6dbe1"/>
+     <rect x="802" y="40" width="330" height="42" fill="#13243a"/>
+     <text x="818" y="66" font-size="12" font-weight="600" letter-spacing="1.2" fill="#fff">AGENTE DE IA · AUDITORIA</text>
+     <circle cx="1068" cy="61" r="4" fill="#2fbf71"/>
+     <text x="1078" y="65" font-size="11" fill="#9fb6d3">ao vivo</text>
+     <g font-size="13" fill="#344150">
+      <text x="818" y="112">Vídeo do QD-03 recebido · 48 s</text>
+      <text x="818" y="152">12 circuitos e disjuntor geral vistos</text>
+      <text x="818" y="192">Etiqueta do quadro legível</text>
+      <text x="818" y="232">Fase C 82,7 °C · ΔT 34,6 °C</text>
+      <text x="818" y="272">DPS não aparece no vídeo</text>
+      <text x="818" y="312">Falta a corrente da fase C</text>
+      <text x="818" y="329" font-size="11.5" fill="#8a6212">pedido enviado ao eletricista</text>
+     </g>
+     <g stroke="#e6e9ed"><path d="M814 126H1120M814 166H1120M814 206H1120M814 246H1120M814 286H1120M814 342H1120"/></g>
+     <g font-size="10.5" font-weight="600" text-anchor="middle">
+      <rect x="1086" y="99" width="34" height="18" fill="#f2f8f4" stroke="#b5d4c2"/><text x="1103" y="112" fill="#1d6542">OK</text>
+      <rect x="1086" y="139" width="34" height="18" fill="#f2f8f4" stroke="#b5d4c2"/><text x="1103" y="152" fill="#1d6542">OK</text>
+      <rect x="1086" y="179" width="34" height="18" fill="#f2f8f4" stroke="#b5d4c2"/><text x="1103" y="192" fill="#1d6542">OK</text>
+      <rect x="1060" y="219" width="60" height="18" fill="#fbf1f0" stroke="#e5b9b4"/><text x="1090" y="232" fill="#a32d22">CRÍTICO</text>
+      <rect x="1060" y="259" width="60" height="18" fill="#fbf1f0" stroke="#e5b9b4"/><text x="1090" y="272" fill="#a32d22">INCLUIR</text>
+      <rect x="1060" y="299" width="60" height="18" fill="#faf7ee" stroke="#dccfa6"/><text x="1090" y="312" fill="#6a5414">PEDIDO</text>
+     </g>
+     <text x="818" y="372" font-size="12" font-weight="600" fill="#13243a">Unifilar do QD-03 atualizado · R01</text>
+     <text x="818" y="392" font-size="12" fill="#5d6876">Agente de normas revisando pela NBR 5410</text>
+    </svg>
+    </div>
+    <figcaption>Na inspeção, o eletricista grava o quadro com a câmera térmica no celular. O agente de IA audita o vídeo e a termografia na hora e pede o que faltou antes de ele sair do local. Ilustração.</figcaption>
+   </figure>
    <figure class="shot">
     <video controls muted playsinline preload="none" poster="midia/zig-electron-conceito.jpg">
      <source src="midia/zig-electron-conceito.mp4" type="video/mp4">
     </video>
-    <figcaption><b>Conceito, em desenvolvimento.</b> Como o Zig Electron vai funcionar: agentes de IA abrem o quadro no sistema, leem a foto e a termografia, desenham o unifilar e comparam com o projeto original. A leitura da câmera térmica Fluke iSee já funciona no protótipo; o restante está em desenvolvimento.</figcaption>
+    <figcaption>Zig Electron em 1 minuto: o eletricista envia o vídeo e a termografia do quadro, e os agentes de IA auditam, desenham o unifilar, revisam pela NBR 5410 e comparam com o projeto original. Dados de demonstração.</figcaption>
    </figure>
    <div class="how">
     <h3>Como funciona</h3>
     <div class="steps">
-     <div><span>1</span><p>Os quadros elétricos ficam cadastrados com a sua localização.</p></div>
-     <div><span>2</span><p>O aplicativo mostra ao técnico o que precisa ser fotografado e medido em cada quadro.</p></div>
-     <div><span>3</span><p>O relatório sai pronto, com o que está fora do projeto e o que precisa ser corrigido.</p></div>
+     <div><span>1</span><p>O eletricista grava um vídeo de cada quadro, com a câmera térmica Fluke iSee acoplada ao celular.</p></div>
+     <div><span>2</span><p>Agentes de IA auditam o vídeo e a termografia na hora e pedem o que faltou antes de ele sair do local.</p></div>
+     <div><span>3</span><p>Os agentes atualizam o unifilar, comparam com o projeto original e entregam o relatório ao engenheiro.</p></div>
     </div>
    </div>
    <p class="problem" style="font-size:13px;color:var(--muted);margin-top:24px">O Zig Electron não emite ART. A responsabilidade técnica continua com o engenheiro habilitado da sua empresa.</p>
