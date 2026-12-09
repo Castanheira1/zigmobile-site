@@ -13,10 +13,13 @@
 <meta property="og:title" content="Zig Mobile — Veja o que acontece na sua operação">
 <meta property="og:description" content="Limpeza comprovada, projeto de quadros elétricos atualizado com IA, carona entre colaboradores e ar-condicionado pela internet.">
 <meta name="theme-color" content="#102b30">
+<meta property="og:image" content="https://zigmobile.com.br/midia/clean-passo1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='4' fill='%23d0f85a'/%3E%3Cpath d='M9 9h16v4.2L15.6 21H25v4H9v-4.2L18.4 13H9z' fill='%23102b30'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Zig Mobile","url":"https://zigmobile.com.br/","email":"contato@zigmobile.com.br"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Zig Mobile","url":"https://zigmobile.com.br/","email":"contato@zigmobile.com.br","telephone":"+55-63-99106-9202"}</script>
 <style>
 :root{--ink:#172427;--text:#33454a;--muted:#5b6b6f;--navy:#102b30;--navy2:#1b3c42;--blue:#1d6b6e;--line:#d5dedd;--paper:#f2f6f5;--lime:#d0f85a;--lime2:#c2ee44;
 --sans:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
@@ -523,6 +526,12 @@ footer a:hover{color:#fff}
 }
 .wa{position:fixed;right:18px;bottom:18px;z-index:60;background:#25d366;color:#fff;font-weight:600;font-size:15px;padding:12px 18px;border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.25);text-decoration:none}
 .wa:hover{background:#1eb85a}
+::selection{background:var(--lime);color:var(--navy)}
+.btn{transition:background .15s,border-color .15s}
+.prod h2,.pick h2,.sec h2{text-wrap:balance}
+.hero p,.prod .problem{text-wrap:pretty}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media (max-width:640px){.wa{right:12px;bottom:12px;padding:11px 16px}.wrap{width:calc(100% - 40px)}}
 </style>
 </head>
 <body>
@@ -929,8 +938,8 @@ footer a:hover{color:#fff}
     <form id="lead" class="form">
      <label>Nome<input name="Nome" required autocomplete="name"></label>
      <label>Empresa<input name="Empresa" required autocomplete="organization"></label>
-     <label>E-mail<input name="E-mail" type="email" required autocomplete="email"></label>
-     <label>Telefone<input name="Telefone" type="tel" autocomplete="tel"></label>
+     <label>E-mail<input name="E-mail" type="email" required autocomplete="email" inputmode="email"></label>
+     <label>Telefone / WhatsApp<input name="Telefone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(63) 99999-9999"></label>
      <label class="full">Interesse<select name="Solução" id="productselect"><option>Conhecer todas as soluções</option><option>Zig Clean</option><option>Zig Electron</option><option>VAP</option><option>Zig Actives</option></select></label>
      <label class="full">O que você precisa resolver?<textarea name="Mensagem" placeholder="Ex.: tenho 40 salas em 3 prédios e preciso comprovar a limpeza para o cliente"></textarea></label>
      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
