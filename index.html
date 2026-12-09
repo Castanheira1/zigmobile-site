@@ -13,10 +13,13 @@
 <meta property="og:title" content="Zig Mobile — Veja o que acontece na sua operação">
 <meta property="og:description" content="Limpeza comprovada, projeto de quadros elétricos atualizado com IA, carona entre colaboradores e ar-condicionado pela internet.">
 <meta name="theme-color" content="#102b30">
+<meta property="og:image" content="https://zigmobile.com.br/midia/clean-passo1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='4' fill='%23d0f85a'/%3E%3Cpath d='M9 9h16v4.2L15.6 21H25v4H9v-4.2L18.4 13H9z' fill='%23102b30'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Zig Mobile","url":"https://zigmobile.com.br/","email":"contato@zigmobile.com.br"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Zig Mobile","url":"https://zigmobile.com.br/","email":"contato@zigmobile.com.br","telephone":"+55-63-99106-9202"}</script>
 <style>
 :root{--ink:#172427;--text:#33454a;--muted:#5b6b6f;--navy:#102b30;--navy2:#1b3c42;--blue:#1d6b6e;--line:#d5dedd;--paper:#f2f6f5;--lime:#d0f85a;--lime2:#c2ee44;
 --sans:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
@@ -521,6 +524,14 @@ footer a:hover{color:#fff}
  figure.duo .spec{padding:20px 16px}
  figure.ilus svg{min-width:760px}
 }
+.wa{position:fixed;right:18px;bottom:18px;z-index:60;background:#25d366;color:#fff;font-weight:600;font-size:15px;padding:12px 18px;border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.25);text-decoration:none}
+.wa:hover{background:#1eb85a}
+::selection{background:var(--lime);color:var(--navy)}
+.btn{transition:background .15s,border-color .15s}
+.prod h2,.pick h2,.sec h2{text-wrap:balance}
+.hero p,.prod .problem{text-wrap:pretty}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media (max-width:640px){.wa{right:12px;bottom:12px;padding:11px 16px}.wrap{width:calc(100% - 40px)}}
 </style>
 </head>
 <body>
@@ -544,14 +555,13 @@ footer a:hover{color:#fff}
  <section class="hero">
   <div class="wrap cols">
    <div>
-    <p class="kick">Limpeza, inspeção elétrica, carona e ar-condicionado</p>
+    <p class="kick">Para empresas com equipes em campo: limpeza, inspeção elétrica, carona e ar-condicionado</p>
     <h1>Você fica sabendo antes do seu cliente reclamar</h1>
-    <p>A IA confere a limpeza pelo vídeo, os agentes atualizam o projeto dos quadros elétricos e o ar-condicionado avisa antes de quebrar. Tudo com prova: vídeo, foto, horário e local.</p>
+    <p>A IA confere a limpeza pelo vídeo, os agentes atualizam o projeto dos quadros elétricos e o ar-condicionado avisa antes de quebrar. Cada aviso vem com vídeo, foto, horário e local.</p>
     <div class="actions">
      <a class="btn" href="#contato" data-demo="">Agendar demonstração</a>
-     <a class="btn line" href="#solucoes">Qual solução é para mim?</a>
+     <a class="btn line" href="#solucoes">Ver os produtos</a>
     </div>
-    <p class="trust">O Zig Actives já está em uso na Vale.</p>
    </div>
    <div class="feed" id="feed">
     <div class="feed-h"><b>Hoje na sua operação</b><span>avisos em tempo real</span></div>
@@ -563,8 +573,8 @@ footer a:hover{color:#fff}
 
  <section class="pick" id="solucoes">
   <div class="wrap">
-   <h2>Qual solução é para você</h2>
-   <p class="sub">Encontre a sua necessidade na tabela.</p>
+   <h2>Produtos</h2>
+   <p class="sub">Três em operação e um protótipo funcional.</p>
    <table class="table">
     <thead><tr><th>A sua empresa precisa</th><th>Solução</th><th class="hide-sm">Situação</th><th class="hide-sm"></th></tr></thead>
     <tbody>
@@ -588,7 +598,7 @@ footer a:hover{color:#fff}
      <div class="cta"><a class="btn" href="#contato" data-demo="Zig Clean">Agendar demonstração</a></div>
     </div>
     <div class="gain">
-     <h3>O que a sua empresa ganha</h3>
+     <h3>Na prática</h3>
      <ul>
       <li>Prova do serviço para o cliente e para a medição do contrato</li>
      <li>A IA compara o antes e o depois e rejeita a limpeza mal feita</li>
@@ -600,7 +610,7 @@ footer a:hover{color:#fff}
     </div>
    </div>
    <div class="how">
-    <h3>Como funciona</h3>
+    <h3>Funcionamento</h3>
     <div class="steps">
      <div><span>1</span><p>Cada sala ganha uma etiqueta com o roteiro de limpeza.</p></div>
      <div><span>2</span><p>Na sala, a equipe grava o antes e o depois em vídeo. A IA aceita a limpeza ou pede para refazer.</p></div>
@@ -647,11 +657,11 @@ footer a:hover{color:#fff}
     <div>
      <div class="name">Zig Electron <span class="badge pro">Protótipo funcional</span></div>
      <h2>Quadro elétrico modificado, projeto desatualizado: o Zig Electron confere e atualiza</h2>
-     <p class="problem">Na maioria das empresas, o projeto do quadro elétrico não bate com o que está instalado. Alguém trocou um disjuntor, ligou uma bomba nova, e o unifilar ficou para trás. Com o Zig Electron, o eletricista fotografa o quadro, faz a termografia com a câmera Fluke iSee e mede as correntes. A inspeção comprova se o quadro está aderente ao projeto. Quando não está, os agentes de IA apontam o que mudou, emitem o relatório técnico e as não conformidades pelas normas ABNT e atualizam o projeto. Se o projeto foi perdido, o agente cria um novo.</p>
+     <p class="problem">Na maioria das empresas, o projeto do quadro elétrico não bate com o que está instalado. Alguém trocou um disjuntor, ligou uma bomba nova, e o unifilar — o desenho que mostra como o quadro está ligado — ficou para trás. Com o Zig Electron, o eletricista fotografa o quadro, faz a termografia com a câmera Fluke iSee e mede as correntes. A inspeção comprova se o quadro está aderente ao projeto. Quando não está, os agentes de IA apontam o que mudou, emitem o relatório técnico e as não conformidades pelas normas ABNT e atualizam o projeto. Se o projeto foi perdido, o agente cria um novo.</p>
      <div class="cta"><a class="btn" href="#contato" data-demo="Zig Electron">Agendar demonstração</a></div>
     </div>
     <div class="gain">
-     <h3>O que a sua empresa ganha</h3>
+     <h3>Na prática</h3>
      <ul>
       <li>Foto do quadro conferida com o projeto original, componente por componente</li>
       <li>Termografia com a câmera Fluke iSee e correntes medidas, com o balanceamento das fases conferido</li>
@@ -686,7 +696,7 @@ footer a:hover{color:#fff}
       <tr><td>Aderência ao projeto</td><td>Comparam o quadro com o projeto item por item: circuito novo, circuito removido, disjuntor trocado, proteção faltando</td><td>Nada a fazer</td></tr>
       <tr><td>Termografia e cargas</td><td>Medem a diferença de temperatura entre fases, classificam a gravidade e simulam o balanceamento</td><td>Nada a fazer</td></tr>
       <tr><td>Relatórios</td><td>Redigem o relatório técnico e as não conformidades pelas normas ABNT, com prazo e responsável</td><td>Gestor recebe as críticas na hora</td></tr>
-      <tr><td>Projeto</td><td>Refazem o unifilar, a vista frontal e a prancha em DWG, compatível com AutoCAD® e Autodesk® Revit®</td><td>Engenheiro responsável revisa e assina</td></tr>
+      <tr><td>Projeto</td><td>Refazem o unifilar, a vista frontal e a prancha em DWG (o arquivo de desenho), compatível com AutoCAD® e Autodesk® Revit®</td><td>Engenheiro responsável revisa e assina</td></tr>
      </table>
      <p>Nenhum documento sai assinado pelo agente. Cada alteração no projeto traz ao lado a evidência de campo: foto, termograma, corrente medida, horário e local.</p>
     </div>
@@ -800,7 +810,7 @@ footer a:hover{color:#fff}
     <figcaption>Na inspeção, o eletricista grava o quadro com a câmera térmica no celular. O agente de IA audita o vídeo e a termografia na hora e pede o que faltou antes de ele sair do local. Ilustração.</figcaption>
    </figure>
    <div class="how">
-    <h3>Como funciona</h3>
+    <h3>Funcionamento</h3>
     <div class="steps">
      <div><span>1</span><p>O eletricista fotografa e filma o quadro, faz a termografia com a câmera Fluke iSee e mede as correntes.</p></div>
      <div><span>2</span><p>Os agentes de IA conferem com o projeto original, o balanceamento das fases, as trocas de componentes e o unifilar, e pedem o que faltou antes de ele sair.</p></div>
@@ -822,7 +832,7 @@ footer a:hover{color:#fff}
      <div class="cta"><a class="btn" href="#contato" data-demo="VAP">Agendar demonstração</a></div>
     </div>
     <div class="gain">
-     <h3>O que a sua empresa ganha</h3>
+     <h3>Na prática</h3>
      <ul>
       <li>Menos gasto com deslocamento para os colaboradores</li>
       <li>Foto na hora de quem dirige, do carro e da placa</li>
@@ -833,7 +843,7 @@ footer a:hover{color:#fff}
     </div>
    </div>
    <div class="how">
-    <h3>Como funciona</h3>
+    <h3>Funcionamento</h3>
     <div class="steps">
      <div><span>1</span><p>Quem vai sair informa o destino, ou quem precisa de carona faz o pedido.</p></div>
      <div><span>2</span><p>O aplicativo encontra colegas que saem de perto e vão para perto, no mesmo horário.</p></div>
@@ -851,11 +861,11 @@ footer a:hover{color:#fff}
     <div>
      <div class="name">Zig Actives <span class="badge op">Em operação</span></div>
      <h2>Automação do ar-condicionado pela internet, em aparelhos novos e antigos</h2>
-     <p class="problem">O ar-condicionado só recebe atenção quando para. Aí já tem sala quente, reclamação e conserto caro. Com o Zig Actives, é só conectar: o aparelho que você já tem, novo ou antigo, passa a ser comandado e acompanhado pela internet, e a manutenção recebe o aviso antes da quebra. Já em uso na Vale.</p>
+     <p class="problem">O ar-condicionado só recebe atenção quando para. Aí já tem sala quente, reclamação e conserto caro. Com o Zig Actives, é só conectar: o aparelho que você já tem, novo ou antigo, passa a ser comandado e acompanhado pela internet, e a manutenção recebe o aviso antes da quebra.</p>
      <div class="cta"><a class="btn" href="#contato" data-demo="Zig Actives">Agendar demonstração</a></div>
     </div>
     <div class="gain">
-     <h3>O que a sua empresa ganha</h3>
+     <h3>Na prática</h3>
      <ul>
       <li>A placa vai no aparelho que você já tem, novo ou antigo, sem trocar o equipamento</li>
       <li>Liga, desliga e ajusta a temperatura pela internet, pelo infravermelho do próprio aparelho</li>
@@ -866,9 +876,9 @@ footer a:hover{color:#fff}
     </div>
    </div>
    <div class="how">
-    <h3>Como funciona</h3>
+    <h3>Funcionamento</h3>
     <div class="steps">
-     <div><span>1</span><p>Uma placa é conectada na evaporadora e outra na condensadora, sem trocar o aparelho.</p></div>
+     <div><span>1</span><p>Uma placa é conectada na evaporadora (a parte interna) e outra na condensadora (a parte externa), sem trocar o aparelho.</p></div>
      <div><span>2</span><p>As placas medem tensão, corrente e temperatura e comandam o aparelho pelo infravermelho.</p></div>
      <div><span>3</span><p>A central envia tudo pela internet: a manutenção acompanha, comanda e recebe os alarmes.</p></div>
     </div>
@@ -906,12 +916,12 @@ footer a:hover{color:#fff}
 
  <section class="sec alt" style="background:var(--paper)">
   <div class="wrap">
-   <h2>Como começar</h2>
-   <p class="lead">Sem compromisso até a proposta.</p>
+   <h2>Contratação</h2>
+   <p class="lead">Conversa, demonstração e proposta. Você decide depois de ver funcionando.</p>
    <div class="start">
     <div><span>1</span><b>Conversa</b><p>Entendemos como a sua operação funciona hoje.</p></div>
     <div><span>2</span><b>Demonstração</b><p>Você vê o sistema funcionando com um exemplo parecido com o seu.</p></div>
-    <div><span>3</span><b>Proposta</b><p>Escopo, prazo e valor por escrito.</p></div>
+    <div><span>3</span><b>Proposta</b><p>Escopo, prazo e valor por escrito, dimensionados pela sua operação — quantos locais, salas ou equipamentos entram.</p></div>
     <div><span>4</span><b>Implantação</b><p>Cadastramos tudo e treinamos a sua equipe.</p></div>
    </div>
   </div>
@@ -921,15 +931,15 @@ footer a:hover{color:#fff}
   <div class="wrap cols">
    <div>
     <h2>Agende uma demonstração</h2>
-    <p class="lead">Conte o que você precisa. Respondemos por e-mail para marcar um horário.</p>
-    <p class="direct">Prefere escrever direto? <a href="mailto:contato@zigmobile.com.br">contato@zigmobile.com.br</a></p>
+    <p class="lead">Conte o que você precisa — quantos locais, salas ou equipamentos — e respondemos por e-mail para marcar um horário.</p>
+    <p class="direct">Prefere falar direto? <a href="https://wa.me/5563991069202?text=Ol%C3%A1%2C%20quero%20conhecer%20as%20solu%C3%A7%C3%B5es%20da%20Zig%20Mobile" target="_blank" rel="noopener">WhatsApp (63) 99106-9202</a> ou <a href="mailto:contato@zigmobile.com.br">contato@zigmobile.com.br</a></p>
    </div>
    <div>
     <form id="lead" class="form">
      <label>Nome<input name="Nome" required autocomplete="name"></label>
      <label>Empresa<input name="Empresa" required autocomplete="organization"></label>
-     <label>E-mail<input name="E-mail" type="email" required autocomplete="email"></label>
-     <label>Telefone<input name="Telefone" type="tel" autocomplete="tel"></label>
+     <label>E-mail<input name="E-mail" type="email" required autocomplete="email" inputmode="email"></label>
+     <label>Telefone / WhatsApp<input name="Telefone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(63) 99999-9999"></label>
      <label class="full">Interesse<select name="Solução" id="productselect"><option>Conhecer todas as soluções</option><option>Zig Clean</option><option>Zig Electron</option><option>VAP</option><option>Zig Actives</option></select></label>
      <label class="full">O que você precisa resolver?<textarea name="Mensagem" placeholder="Ex.: tenho 40 salas em 3 prédios e preciso comprovar a limpeza para o cliente"></textarea></label>
      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
@@ -1002,5 +1012,6 @@ $('#lead').addEventListener('submit',async e=>{
 });
 </script>
 <script src="demos.js?v=9" defer></script>
+<a class="wa" href="https://wa.me/5563991069202?text=Ol%C3%A1%2C%20quero%20conhecer%20as%20solu%C3%A7%C3%B5es%20da%20Zig%20Mobile" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">WhatsApp</a>
 </body>
 </html>
