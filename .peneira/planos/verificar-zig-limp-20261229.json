@@ -1,0 +1,16 @@
+{
+  "arquivos": [
+    "verificar/ZIG-LIMP-20261229-BE4A1387/index.html"
+  ],
+  "dono": "verificar/ZIG-LIMP-20261229-BE4A1387/index.html",
+  "regra": "A página de verificação do documento ZIG-LIMP-20261229-BE4A1387 existe no site, é noindex e mostra o código e o hash SHA-256 do relatório",
+  "regressao": "tests/verificar-documento.test.mjs",
+  "vizinho": "tests/anchors.test.mjs",
+  "diagnostico": "página de verificação do documento ausente",
+  "motivoNovaRegra": "Página nova de verificação de documento; o site ainda não tinha nenhuma página em verificar/.",
+  "revisados": [
+    "index.html",
+    "robots.txt",
+    "sitemap.xml"
+  ]
+}
